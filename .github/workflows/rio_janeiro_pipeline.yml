@@ -190,29 +190,32 @@ jobs:
       arquivo_rodando_imovel: ${{ needs.preparar.outputs.arq_melhores }}
       bairro: ${{ needs.preparar.outputs.bairro }}
       mes_ref: ${{ needs.preparar.outputs.mes_ref }}
+      localizazao_completa: "Rio de Janeiro, Rio de Janeiro, Brasil"
       checkout_ref: refs/heads/main
     secrets: inherit
 
   otimizando:
     needs: [preparar, melhores_configuracoes]
-    if: always() && needs.preparar.result == 'success' && needs.preparar.outputs.rodar_otimizando == 'true' && (needs.melhores_configuracoes.result == 'success' || needs.preparar.outputs.rodar_melhores == 'false')
+    if: always() && needs.preparar.result == 'success' && needs.preparar.outputs.rodar_otimizando == 'true' && (needs.melhores_configuracoes.result == 'success' || needs.melhores_configuracoes.result == 'cancelled' || needs.preparar.outputs.rodar_melhores == 'false')
     uses: ./.github/workflows/pipeline_predicao_rodando.yml
     with:
       cidade_pasta: ${{ needs.preparar.outputs.cidade_pasta }}
       arquivo_rodando_imovel: ${{ needs.preparar.outputs.arq_otimizando }}
       bairro: ${{ needs.preparar.outputs.bairro }}
       mes_ref: ${{ needs.preparar.outputs.mes_ref }}
+      localizazao_completa: "Rio de Janeiro, Rio de Janeiro, Brasil"
       checkout_ref: refs/heads/main
     secrets: inherit
 
   melhor_modelo_geral:
     needs: [preparar, otimizando]
-    if: always() && needs.preparar.result == 'success' && (needs.otimizando.result == 'success' || needs.preparar.outputs.rodar_otimizando == 'false')
+    if: always() && needs.preparar.result == 'success' && (needs.otimizando.result == 'success' || needs.otimizando.result == 'cancelled' || needs.preparar.outputs.rodar_otimizando == 'false')
     uses: ./.github/workflows/pipeline_predicao_rodando.yml
     with:
       cidade_pasta: ${{ needs.preparar.outputs.cidade_pasta }}
       arquivo_rodando_imovel: ${{ needs.preparar.outputs.arq_melhor_geral }}
       bairro: ${{ needs.preparar.outputs.bairro }}
       mes_ref: ${{ needs.preparar.outputs.mes_ref }}
+      localizazao_completa: "Rio de Janeiro, Rio de Janeiro, Brasil"
       checkout_ref: refs/heads/main
     secrets: inherit
