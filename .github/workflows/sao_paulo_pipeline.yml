@@ -96,6 +96,7 @@ jobs:
           python3 - <<'PY'
           import json
           import os
+          from datetime import datetime, timezone
           from pathlib import Path
 
           data = json.loads(Path(".github/workflows_config/sao_paulo.json").read_text(encoding="utf-8"))
@@ -117,9 +118,13 @@ jobs:
               etapa = (os.environ["INPUT_ETAPA"] or "coleta").strip()
               mes_ref = os.environ["INPUT_MES_REF"].strip()
 
+          # Congela o mes de referencia no inicio do pipeline para evitar quebra
+          # quando a execucao cruza a meia-noite na virada do mes.
+          mes_ref = mes_ref or datetime.now(timezone.utc).strftime("%Y-%m")
+
           idx = etapas.index(etapa)
           limp = cfg["limpeza"]
-          print(f"SP bairro={cfg['bairro']} | etapa_inicial={etapa} | coleta_jobs={len(cfg['coleta'])}")
+          print(f"SP bairro={cfg['bairro']} | etapa_inicial={etapa} | mes_ref={mes_ref} | coleta_jobs={len(cfg['coleta'])}")
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write(f"bairro={cfg['bairro']}\n")
