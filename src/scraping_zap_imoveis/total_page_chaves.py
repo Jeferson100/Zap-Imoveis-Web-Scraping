@@ -16,7 +16,7 @@ class TotalPageChavesNaMao:
             "Chrome/124.0.0.0 Safari/537.36"
         )
 
-    async def get_total_pages(self, url: str, imoveis_por_pagina: int = 15) -> int:
+    async def get_total_pages(self, url: str, imoveis_por_pagina: int = 30) -> int:
         """
         Acessa o Chaves na Mão, captura o total de imóveis no h1 e calcula as páginas.
         """
@@ -29,8 +29,7 @@ class TotalPageChavesNaMao:
             try:
                 logger.info(f"Acessando Chaves na Mão: {url[:50]}...")
                 
-                # Chaves na Mão costuma ser rápido, mas 'networkidle' garante os cards
-                await page.goto(url, wait_until="networkidle", timeout=60000)
+                await page.goto(url, wait_until="domcontentloaded", timeout=60000)
 
                 # Seletor baseado na classe que você enviou (pegando o strong dentro do h1)
                 # O seletor 'h1.styles_text-display__QLmNz strong' foca exatamente no '222'

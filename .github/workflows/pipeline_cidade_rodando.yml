@@ -284,8 +284,9 @@ jobs:
           git config user.email "github-actions@github.com"
           git add dados/
           git commit -m "Pipeline ${{ inputs.cidade_pasta}}: $(date +'%Y-%m-%d')" || echo "Nada para commitar"
-          git pull --rebase --autostash -X ours origin main
-          # HEAD:main funciona tanto em branch local quanto em checkout detached
-          git push origin HEAD:main
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash -X ours origin main && git push origin HEAD:main && break
+            sleep 5
+          done
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

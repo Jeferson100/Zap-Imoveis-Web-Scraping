@@ -81,12 +81,17 @@ class ChavesMaoColeta:
         return todos_os_links
 
 
-    async def _get_item_data(self, url, semaphore):
+    async def _get_item_data(self, url, semaphore, scraper=None):
         async with semaphore:
             try:
-                async with ChavesNaMaoScraperAsync(headless=self.headless) as scraper:
+                if scraper is not None:
                     return await asyncio.wait_for(
                         scraper.extrair_chave_mao(url),
+                        timeout=self.item_timeout
+                    )
+                async with ChavesNaMaoScraperAsync(headless=self.headless) as local_scraper:
+                    return await asyncio.wait_for(
+                        local_scraper.extrair_chave_mao(url),
                         timeout=self.item_timeout
                     )
             except asyncio.TimeoutError:
@@ -197,28 +202,26 @@ class ChavesMaoColeta:
         
         logger.info(f"Processando em lotes de {lote_size} para otimizar a extração com concorrência de {self.max_concurrency}.")
 
-        for inicio in tqdm(range(0, len(todos_os_links), lote_size), desc="Processando Lotes"):
-            lote = todos_os_links[inicio:inicio + lote_size]
-            logger.info(
-                "Processando lote %s-%s de %s links",
-                inicio + 1,
-                min(inicio + lote_size, len(todos_os_links)),
-                len(todos_os_links),
-            )
+        async with ChavesNaMaoScraperAsync(headless=self.headless) as scraper:
+            for inicio in tqdm(range(0, len(todos_os_links), lote_size), desc="Processando Lotes"):
+                lote = todos_os_links[inicio:inicio + lote_size]
+                logger.info(
+                    "Processando lote %s-%s de %s links",
+                    inicio + 1,
+                    min(inicio + lote_size, len(todos_os_links)),
+                    len(todos_os_links),
+                )
 
-            tasks = [self._get_item_data(link, semaphore) for link in lote]
+                tasks = [self._get_item_data(link, semaphore, scraper=scraper) for link in lote]
 
-            #for f in tqdm(asyncio.as_completed(tasks), total=len(tasks), desc="Extraindo Dados"):
-            for f in asyncio.as_completed(tasks):
-                res = await f
-                if res:
-                    resultados.append(res)
-                    # Salvar parcial para segurança
-                    if len(resultados) % 100 == 0:
-                        self.lista_dados = resultados
-                        self._save_to_parquet(output_file)
-            
-            #logger.info(f"Lote {inicio + 1}-{min(inicio + lote_size, len(todos_os_links))} finalizado. Total de imóveis processados até agora: {len(resultados)}")
+                for f in asyncio.as_completed(tasks):
+                    res = await f
+                    if res:
+                        resultados.append(res)
+                        # Salvar parcial para segurança
+                        if len(resultados) % 100 == 0:
+                            self.lista_dados = resultados
+                            self._save_to_parquet(output_file)
 
         self.lista_dados = resultados
         self._save_to_parquet(output_file)
@@ -226,11 +229,6 @@ class ChavesMaoColeta:
         logger.info(f"Execução finalizada. Total de imóveis processados: {len(self.lista_dados)}")
         return self.lista_dados
 
-
-    def _save_to_json(self, filename):
-        with open(filename, "w", encoding="utf-8") as f:
-            json.dump([d.to_dict() for d in self.lista_dados], f, indent=4, ensure_ascii=False)
-        logger.info(f"Dados salvos em {filename}")
 
     def _save_to_json(self, filename):
         if not self.lista_dados:
