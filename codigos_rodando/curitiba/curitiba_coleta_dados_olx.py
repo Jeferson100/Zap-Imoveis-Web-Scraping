@@ -22,7 +22,7 @@ sys.path.append(str(Path(__file__).parent.parent))
 
 from scraping_zap_imoveis import OLXColeta
 
-URL_TEMPLATE = "https://www.olx.com.br/imoveis/venda/estado-pr?q=curitiba&o={pagina}"
+URL_TEMPLATE = "https://www.olx.com.br/imoveis/venda/estado-pr/curitiba?o={pagina}"
 
 sys.path.append('..')
     

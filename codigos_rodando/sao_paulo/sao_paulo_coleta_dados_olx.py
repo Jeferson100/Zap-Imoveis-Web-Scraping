@@ -21,7 +21,7 @@ sys.path.append(str(Path(__file__).parent.parent))
 
 from scraping_zap_imoveis import OLXColeta
 
-URL_TEMPLATE = "https://www.olx.com.br/imoveis/venda/estado-sp?q=sao+paulo&o={pagina}"
+URL_TEMPLATE = "https://www.olx.com.br/imoveis/venda/estado-sp/sao-paulo?o={pagina}"
 
 now = time.strftime("%Y-%m")
 

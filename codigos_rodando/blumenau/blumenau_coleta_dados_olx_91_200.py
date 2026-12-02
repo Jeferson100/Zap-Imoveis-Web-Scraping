@@ -24,7 +24,7 @@ from scraping_zap_imoveis import OLXColeta
 
 #URL_TEMPLATE = "https://www.olx.com.br/imoveis/venda/estado-sc/norte-de-santa-catarina/blumenau?o={pagina}"
 
-URL_TEMPLATE = "https://www.olx.com.br/imoveis/venda/estado-sc?q=blumenau&ss=91&se=200&o={pagina}"
+URL_TEMPLATE = "https://www.olx.com.br/imoveis/venda/estado-sc/blumenau?ss=91&se=200&o={pagina}"
 
 sys.path.append('..')
     

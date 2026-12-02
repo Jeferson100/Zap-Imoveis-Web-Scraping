@@ -35,7 +35,7 @@ from scraping_zap_imoveis import OLXColeta
 
 #URL_TEMPLATE = "https://www.olx.com.br/imoveis/venda/estado-sc/florianopolis-e-regiao?lis=home_body_search_bar_1001&o={pagina}"
 
-URL_TEMPLATE = "https://www.olx.com.br/imoveis/venda/estado-sc?q=florianopolis&ss={min}&se={max}&o={pagina}"
+URL_TEMPLATE = "https://www.olx.com.br/imoveis/venda/estado-sc/florianopolis?ss={min}&se={max}&o={pagina}"
 
 sys.path.append('..')
     

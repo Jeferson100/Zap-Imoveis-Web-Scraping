@@ -24,7 +24,7 @@ from scraping_zap_imoveis import OLXColeta
 
 #URL_TEMPLATE = "https://www.olx.com.br/imoveis/venda/estado-sc/norte-de-santa-catarina/itajai?lis=home_body_search_bar_1001&o={pagina}"
 
-URL_TEMPLATE = "https://www.olx.com.br/imoveis/venda/estado-sc?q=itajai&ss=81&se=140&o={pagina}"
+URL_TEMPLATE = "https://www.olx.com.br/imoveis/venda/estado-sc/itajai?ss=81&se=140&o={pagina}"
 
 now = time.strftime("%Y-%m")
 

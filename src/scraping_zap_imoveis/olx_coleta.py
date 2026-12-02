@@ -207,7 +207,9 @@ class OLXColeta:
 
     async def _coletar_links_em_lotes(self, total_pages: int, limite_falhas: int, concorrencia_paginas: int):
         todos_os_links = []
+        links_vistos = set()
         contador_falhas = 0
+        paginas_sem_novos = 0
         pagina_atual = 1
 
         while pagina_atual <= total_pages:
@@ -221,8 +223,24 @@ class OLXColeta:
                     links = []
 
                 if links:
-                    todos_os_links.extend(links)
+                    novos = [l for l in links if l not in links_vistos]
+                    links_vistos.update(novos)
+                    todos_os_links.extend(novos)
                     contador_falhas = 0
+                    if novos:
+                        paginas_sem_novos = 0
+                    else:
+                        paginas_sem_novos += 1
+                        logger.warning(
+                            "Página %s retornou apenas links repetidos (%d páginas seguidas sem novos; possível redirect de paginação).",
+                            pagina, paginas_sem_novos,
+                        )
+                        if paginas_sem_novos >= limite_falhas:
+                            logger.error(
+                                "Interrompendo: %d páginas seguidas sem links novos (provável redirect para página 1).",
+                                limite_falhas,
+                            )
+                            return todos_os_links
                 else:
                     contador_falhas += 1
                     logger.warning(f"Página {pagina} não retornou links. Falhas consecutivas: {contador_falhas}")
