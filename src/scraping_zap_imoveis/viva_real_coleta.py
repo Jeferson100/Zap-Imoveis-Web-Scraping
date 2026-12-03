@@ -3,6 +3,7 @@ import time
 import logging
 import json
 import sys
+import unicodedata
 from .extrair_dados_vivareal_playwright_async import VivaRealDadosImovelAsync
 from .links_anuncios_viva_real_playwright_async import VivaRealScraperLinksAsync
 from .total_page_zap import TotalPageZap
@@ -16,6 +17,20 @@ warnings.filterwarnings("ignore")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 
 logger = logging.getLogger(__name__)
+
+TITULOS_INVALIDOS = (
+    "nao esta mais disponivel",
+    "nao encontramos",
+    "pagina nao encontrada",
+    "imovel nao encontrado",
+)
+
+
+def _normalizar(texto: str) -> str:
+    return "".join(
+        c for c in unicodedata.normalize("NFD", texto.lower())
+        if unicodedata.category(c) != "Mn"
+    )
 
 class VivaRealColeta:
     def __init__(self, base_url_template, headless=True, max_concurrency=5, retries=1, max_concurrency_links=1, proxy_list=None):
@@ -61,7 +76,13 @@ class VivaRealColeta:
         async with semaphore:
             try:
                 async with VivaRealDadosImovelAsync(url, headless=self.headless, proxy=self._get_proxy()) as scraper:
-                    return await scraper.extrair()
+                    dados = await scraper.extrair()
+                titulo = _normalizar(dados.titulo or "")
+                invalido = any(marca in titulo for marca in TITULOS_INVALIDOS)
+                if invalido or not (dados.titulo or dados.valor_imovel):
+                    logger.warning("Descartado registro inválido (%s): %s", dados.titulo or "sem título", url)
+                    return None
+                return dados
             except Exception as e:
                 logger.error(f"Erro ao extrair {url}: {e}")
                 return None

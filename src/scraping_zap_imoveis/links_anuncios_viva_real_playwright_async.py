@@ -1,10 +1,11 @@
 import asyncio
+import logging
+import random
+import re
+import warnings
+from typing import Optional
 from playwright.async_api import async_playwright
 from playwright_stealth import Stealth
-import logging
-from typing import Optional
-import warnings
-import random
 
 warnings.filterwarnings("ignore")
 
@@ -41,6 +42,16 @@ class VivaRealScraperLinksAsync:
         self._user_agent = random.choice(USER_AGENTS)
 
     async def __aenter__(self):
+        # Browser só é iniciado sob demanda (_ensure_browser) se o curl_cffi falhar.
+        self._playwright = None
+        self._browser = None
+        self._context = None
+        self._pw_cm = None
+        return self
+
+    async def _ensure_browser(self):
+        if self._browser is not None:
+            return
         try:
             self._pw_cm = Stealth().use_async(async_playwright())
             self._playwright = await self._pw_cm.__aenter__()
@@ -61,7 +72,6 @@ class VivaRealScraperLinksAsync:
             if self.proxy:
                 context_kwargs["proxy"] = self.proxy
             self._context = await self._browser.new_context(**context_kwargs)
-            return self
         except Exception as e:
             logger.error("Erro ao inicializar navegador: %s", e)
             raise
@@ -69,74 +79,59 @@ class VivaRealScraperLinksAsync:
     async def __aexit__(self, exc_type, exc_val, exc_tb):
         try:
             if self._context:
-                await self._context.close()
+                await asyncio.wait_for(self._context.close(), timeout=10)
             if self._browser:
-                await self._browser.close()
+                await asyncio.wait_for(self._browser.close(), timeout=10)
             if self._pw_cm:
-                await self._pw_cm.__aexit__(exc_type, exc_val, exc_tb)
+                await asyncio.wait_for(self._pw_cm.__aexit__(exc_type, exc_val, exc_tb), timeout=10)
         except Exception as e:
             logger.error("Erro ao fechar recursos: %s", e)
 
-    """async def get_links(self, url: str) -> list[str]:
-        page = await self._context.new_page()
-
+    def _get_links_curl_sync(self, url: str) -> list[str]:
         try:
-            await page.goto(url, wait_until="domcontentloaded", timeout=60000)
-
-            await page.wait_for_selector('.listings-wrapper a.olx-core-surface', timeout=15000)
-
-            links = await page.locator('.listings-wrapper a.olx-core-surface').evaluate_all(
-                "nodes => nodes.map(n => n.href)"
-            )
-            
-            logger.info("Links encontrados para a URL %s",url)
-            return links
-
-        except Exception as e:
-            logger.error("Erro ao obter links para a URL:%s, error:%s", url, e)
+            from bs4 import BeautifulSoup
+            from curl_cffi import requests as cr
+        except ImportError:
             return []
 
-        finally:
-            await page.close()"""
-    
-    """async def get_links(self, url: str) -> list[str]:
-        page = await self._context.new_page()
         try:
-            # 1. Navegação
-            await page.goto(url, wait_until="networkidle", timeout=30000)
+            resp = cr.get(url, impersonate="chrome", timeout=25)
+            if resp.status_code != 200:
+                logger.warning("curl_cffi VivaReal links status %s para %s", resp.status_code, url)
+                return []
+            html = resp.text
+            if any(m in html[:4000] for m in ("Attention Required", "Just a moment")):
+                logger.warning("curl_cffi VivaReal links bloqueado por Cloudflare para %s", url)
+                return []
 
-            # 2. Seletor baseado no seu HTML (data-cy é o mais seguro)
-            # Ele busca o link <a> que está dentro do item de lista do imóvel
-            seletor_zap = 'li[data-cy="rp-property-cd"] a[href*="/imovel/"]'
-            
-            await asyncio.sleep(random.uniform(1, 3))
-            
-            # 3. Scroll para carregar (Zap é chato com lazy loading)
-            await page.evaluate("window.scrollTo(0, document.body.scrollHeight / 3)")
-            await asyncio.sleep(1)
-            await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            links = set()
+            soup = BeautifulSoup(html, "html.parser")
+            for a in soup.find_all("a", href=True):
+                href = a["href"]
+                if "/imovel/" in href:
+                    if href.startswith("/"):
+                        href = "https://www.vivareal.com.br" + href
+                    links.add(href.split("?")[0])
 
-            # 4. Espera o seletor aparecer
-            await page.wait_for_selector(seletor_zap, timeout=20000, state="attached")
+            unesc = html.replace(r'\"', '"')
+            for m in re.findall(r'((?:https://www\.vivareal\.com\.br)?/imovel/[a-z0-9-]+-id-\d+/?)', unesc, re.I):
+                full = m if m.startswith("http") else "https://www.vivareal.com.br" + m
+                links.add(full)
 
-            # 5. Extração dos links
-            links = await page.locator(seletor_zap).evaluate_all(
-                "nodes => nodes.map(n => n.href)"
-            )
-            
-            # Limpeza: remove duplicados e lixo
-            links_unicos = list(set([l for l in links if l]))
-            
-            logger.info(f"Sucesso: {len(links_unicos)} imóveis encontrados em Joinville.")
-            return links_unicos
-
+            return sorted(links)
         except Exception as e:
-            logger.error(f"Erro ao obter links no Zap: {e}")
+            logger.warning("curl_cffi VivaReal links erro para %s: %s", url, e)
             return []
-        finally:
-            await page.close()"""
-    
+
     async def get_links(self, url: str, retries=3) -> list[str]:
+        if not self.proxy:
+            links_curl = await asyncio.to_thread(self._get_links_curl_sync, url)
+            if links_curl:
+                logger.info("Links VivaReal obtidos via curl_cffi (%d) para %s", len(links_curl), url)
+                return links_curl
+            logger.warning("curl_cffi sem links para %s. Caindo para Playwright.", url)
+
+        await self._ensure_browser()
         for i in range(retries):
             page = await self._context.new_page()
             try:
@@ -161,18 +156,11 @@ class VivaRealScraperLinksAsync:
                 logger.error(f"Tentativa {i+1} falhou para {url}: {e}")
             finally:
                 await page.close()
-            # Só vale esperar se ainda houver tentativa pela frente (ver o
-            # mesmo ajuste em link_anuncios_zap_imoveis_playwright_async.py).
             if i + 1 < retries:
                 await asyncio.sleep(random.uniform(3, 6))
         return []
 
     async def _navegar(self, page, url: str) -> None:
-        """Navega sem depender de networkidle.
-
-        O Viva Real é o mesmo motor do ZAP e mantém requisições em voo
-        indefinidamente; o wait_for_selector em get_links já espera o conteúdo.
-        """
         try:
             await page.goto(url, wait_until="domcontentloaded", timeout=45000)
         except Exception as e:
@@ -191,26 +179,12 @@ class VivaRealScraperLinksAsync:
 
 
 if __name__ == "__main__":
-    
-
     async def main():
-        paginas = 30
-        
-        for pagina in range(1, paginas + 1):
-            link = f"https://www.vivareal.com.br/venda/santa-catarina/joinville/?onde=%2CSanta+Catarina%2CJoinville%2C%2C%2C%2C%2Ccity%2CBR%3ESanta+Catarina%3ENULL%3EJoinville%2C-26.304376%2C-48.846374%2C&pagina={pagina}"
-            print(f"Raspando página {pagina}: {link}")
-            
-            async with VivaRealScraperLinksAsync(headless=True) as scanner:
-                links = await scanner.get_links(link)
-                print(f"Total de links na página {pagina}: {len(links)}")
-                if links:
-                    print(f"Primeiro link da página {pagina}: {links[0]}")
-                else:
-                    print(f"Nenhum link encontrado na página {pagina}.")
-    
-    
-    asyncio.run(main())
-    
-    
+        link = "https://www.vivareal.com.br/venda/santa-catarina/joinville/?onde=%2CSanta+Catarina%2CJoinville%2C%2C%2C%2C%2Ccity%2CBR%3ESanta+Catarina%3ENULL%3EJoinville%2C-26.304376%2C-48.846374%2C&pagina=1"
+        async with VivaRealScraperLinksAsync(headless=True) as scanner:
+            links = await scanner.get_links(link)
+            print(f"Total de links: {len(links)}")
+            if links:
+                print(f"Primeiro link: {links[0]}")
 
-    
+    asyncio.run(main())
