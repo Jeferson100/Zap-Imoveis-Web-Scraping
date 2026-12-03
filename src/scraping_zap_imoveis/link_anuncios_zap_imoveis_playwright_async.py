@@ -41,6 +41,16 @@ class ZapScraperLinksAsync:
         self._user_agent = random.choice(USER_AGENTS)
 
     async def __aenter__(self):
+        # Browser só é iniciado sob demanda (_ensure_browser) se o curl_cffi falhar.
+        self._playwright = None
+        self._browser = None
+        self._context = None
+        self._pw_cm = None
+        return self
+
+    async def _ensure_browser(self):
+        if self._browser is not None:
+            return
         try:
             self._pw_cm = Stealth().use_async(async_playwright())
             self._playwright = await self._pw_cm.__aenter__()
@@ -61,7 +71,6 @@ class ZapScraperLinksAsync:
             if self.proxy:
                 context_kwargs["proxy"] = self.proxy
             self._context = await self._browser.new_context(**context_kwargs)
-            return self
         except Exception as e:
             logger.error("Erro ao inicializar navegador: %s", e)
             raise
@@ -69,11 +78,11 @@ class ZapScraperLinksAsync:
     async def __aexit__(self, exc_type, exc_val, exc_tb):
         try:
             if self._context:
-                await self._context.close()
+                await asyncio.wait_for(self._context.close(), timeout=10)
             if self._browser:
-                await self._browser.close()
+                await asyncio.wait_for(self._browser.close(), timeout=10)
             if self._pw_cm:
-                await self._pw_cm.__aexit__(exc_type, exc_val, exc_tb)
+                await asyncio.wait_for(self._pw_cm.__aexit__(exc_type, exc_val, exc_tb), timeout=10)
         except Exception as e:
             logger.error("Erro ao fechar recursos: %s", e)
 
@@ -136,7 +145,53 @@ class ZapScraperLinksAsync:
         finally:
             await page.close()"""
     
+    def _get_links_curl_sync(self, url: str) -> list[str]:
+        try:
+            import re
+            from bs4 import BeautifulSoup
+            from curl_cffi import requests as cr
+        except ImportError:
+            return []
+
+        try:
+            resp = cr.get(url, impersonate="chrome", timeout=25)
+            if resp.status_code != 200:
+                logger.warning("curl_cffi ZAP links status %s para %s", resp.status_code, url)
+                return []
+            html = resp.text
+            if any(m in html[:4000] for m in ("Attention Required", "Just a moment")):
+                logger.warning("curl_cffi ZAP links bloqueado por Cloudflare para %s", url)
+                return []
+
+            links = set()
+            soup = BeautifulSoup(html, "html.parser")
+            for a in soup.find_all("a", href=True):
+                href = a["href"]
+                if "/imovel/" in href:
+                    if href.startswith("/"):
+                        href = "https://www.zapimoveis.com.br" + href
+                    links.add(href.split("?")[0])
+
+            # Também captura links presentes no payload RSC (ex: 36 cards/página)
+            unesc = html.replace(r'\"', '"')
+            for m in re.findall(r'((?:https://www\.zapimoveis\.com\.br)?/imovel/[a-z0-9-]+-id-\d+/?)', unesc, re.I):
+                full = m if m.startswith("http") else "https://www.zapimoveis.com.br" + m
+                links.add(full)
+
+            return sorted(links)
+        except Exception as e:
+            logger.warning("curl_cffi ZAP links erro para %s: %s", url, e)
+            return []
+
     async def get_links(self, url: str, retries=3) -> list[str]:
+        if not self.proxy:
+            links_curl = await asyncio.to_thread(self._get_links_curl_sync, url)
+            if links_curl:
+                logger.info("Links ZAP obtidos via curl_cffi (%d) para %s", len(links_curl), url)
+                return links_curl
+            logger.warning("curl_cffi sem links para %s. Caindo para Playwright.", url)
+
+        await self._ensure_browser()
         for i in range(retries):
             page = await self._context.new_page()
             try:

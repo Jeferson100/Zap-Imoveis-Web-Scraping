@@ -74,6 +74,16 @@ class ZapScraperDadosImovelAsync:
         self._user_agent = random.choice(USER_AGENTS)
 
     async def __aenter__(self):
+        # Browser só é iniciado sob demanda (_ensure_browser) se o curl_cffi falhar.
+        self._playwright = None
+        self._browser = None
+        self._pw_cm = None
+        self._context = None
+        return self
+
+    async def _ensure_browser(self):
+        if self._browser is not None:
+            return
         try:
             self._pw_cm = Stealth().use_async(async_playwright())
             self._playwright = await self._pw_cm.__aenter__()
@@ -94,7 +104,6 @@ class ZapScraperDadosImovelAsync:
             if self.proxy:
                 context_kwargs["proxy"] = self.proxy
             self._context = await self._browser.new_context(**context_kwargs)
-            return self
         except Exception as e:
             logger.error("Erro ao inicializar navegador: %s", e)
             raise
@@ -102,11 +111,11 @@ class ZapScraperDadosImovelAsync:
     async def __aexit__(self, exc_type, exc_val, exc_tb):
         try:
             if self._context:
-                await self._context.close()
+                await asyncio.wait_for(self._context.close(), timeout=10)
             if self._browser:
-                await self._browser.close()
+                await asyncio.wait_for(self._browser.close(), timeout=10)
             if self._pw_cm:
-                await self._pw_cm.__aexit__(exc_type, exc_val, exc_tb)
+                await asyncio.wait_for(self._pw_cm.__aexit__(exc_type, exc_val, exc_tb), timeout=10)
         except Exception as e:
             logger.error("Erro ao fechar recursos: %s", e)
 
@@ -432,13 +441,224 @@ class ZapScraperDadosImovelAsync:
             tipo_imovel=tipo_imovel,
         )
 
+    def _parse_html_ssr(self, html: str) -> Optional[DadosImovel]:
+        """Extrai DadosImovel direto do HTML SSR do ZAP (DOM + ld+json + RSC)."""
+        from bs4 import BeautifulSoup
+
+        if any(m in html[:4000] for m in ("Attention Required", "Just a moment")):
+            return None
+
+        soup = BeautifulSoup(html, "html.parser")
+        unesc = html.replace(r'\"', '"')
+
+        def txt_sel(sel: str) -> Optional[str]:
+            el = soup.select_one(sel)
+            return el.get_text(" ", strip=True) if el else None
+
+        def txt_testid(tid: str) -> Optional[str]:
+            el = soup.find(attrs={"data-testid": tid})
+            return el.get_text(" ", strip=True) if el else None
+
+        titulo = txt_sel("h1.text-neutral-130, h2.text-neutral-130") or txt_sel("h1")
+        endereco = txt_testid("location-address")
+        descricao = txt_testid("description-content")
+        data_criacao = txt_testid("listing-created-date")
+        condominio = txt_testid("condoFee")
+
+        # IPTU
+        iptu = txt_testid("iptu")
+        if not iptu:
+            m_iptu = re.search(r'"yearlyIptu"\s*:\s*"?(\d+)"?', unesc)
+            if m_iptu:
+                iptu = f"R$ {m_iptu.group(1)}"
+
+        # Preço via DOM / ld+json / RSC
+        valor_venda = txt_testid("price-info-value")
+        if not valor_venda:
+            for s in soup.find_all("script", type="application/ld+json"):
+                st = (s.string or s.get_text() or "").strip()
+                if not st:
+                    continue
+                try:
+                    data = json.loads(st)
+                    offers = data.get("offers") if isinstance(data, dict) else None
+                    if isinstance(offers, dict) and offers.get("price"):
+                        valor_venda = f"R$ {offers['price']}"
+                        break
+                except Exception:
+                    pass
+        if not valor_venda:
+            m_pr = re.search(r'"price"\s*:\s*"?(\d{4,})"?', unesc)
+            if m_pr:
+                valor_venda = f"R$ {m_pr.group(1)}"
+
+        # Se não encontrou nem título nem preço, sinaliza falha para acionar fallback Playwright
+        if not titulo and not valor_venda:
+            return None
+
+        # Metragem / quartos / banheiros / vagas
+        metragem = None
+        for p in soup.select("p.font-secondary"):
+            t = p.get_text(" ", strip=True)
+            if "m²" in t:
+                metragem = t
+                break
+        if not metragem:
+            m_a = re.search(r'"usableAreas"\s*:\s*\[\s*"?(\d+)"?', unesc)
+            if m_a:
+                metragem = f"{m_a.group(1)} m²"
+
+        def spec_by_label(label: str, rsc_key: str) -> Optional[str]:
+            for p in soup.find_all("p"):
+                if p.get_text(strip=True) == label:
+                    sib = p.find_next_sibling("div")
+                    if sib:
+                        t = sib.get_text(" ", strip=True)
+                        if t:
+                            return t
+            m_k = re.search(rf'"{rsc_key}"\s*:\s*\[\s*"?(\d+)"?', unesc)
+            return m_k.group(1) if m_k else None
+
+        quartos = spec_by_label("Quartos", "bedrooms")
+        banheiros = spec_by_label("Banheiros", "bathrooms")
+        vagas = spec_by_label("Vagas", "parkingSpaces")
+
+        if not data_criacao:
+            m_dt = re.search(r'"createdAt"\s*:\s*"([^"]+)"', unesc)
+            if m_dt:
+                data_criacao = m_dt.group(1)
+
+        if not condominio:
+            m_cf = re.search(r'"monthlyCondoFee"\s*:\s*"?(\d+)"?', unesc)
+            if m_cf:
+                condominio = f"R$ {m_cf.group(1)}"
+
+        # Características
+        caracteristicas = [
+            sp.get_text(" ", strip=True)
+            for sp in soup.select('ul[data-testid="amenities-list"] li span.amenities-item-text')
+            if sp.get_text(" ", strip=True)
+        ]
+        priv, comum = [], []
+        m_priv = re.search(r'"privativeItems"\s*:\s*\[(.*?)\]', unesc, re.S)
+        if m_priv:
+            priv = [x.strip() for x in re.findall(r'"name"\s*:\s*"([^"]+)"', m_priv.group(1)) if x.strip()]
+        m_com = re.search(r'"commonItems"\s*:\s*\[(.*?)\]', unesc, re.S)
+        if m_com:
+            comum = [x.strip() for x in re.findall(r'"name"\s*:\s*"([^"]+)"', m_com.group(1)) if x.strip()]
+        if not caracteristicas and not priv:
+            m_am = re.search(r'"amenities"\s*:\s*\[([^\]]*)\]', unesc)
+            if m_am:
+                caracteristicas = [x.strip() for x in re.findall(r'"([^"]+)"', m_am.group(1)) if x.strip()]
+
+        # Fotos: prioriza ld+json (fotos únicas do anúncio principal); fallback resizedimgs deduplicado por arquivo
+        fotos = []
+        for s in soup.find_all("script", type="application/ld+json"):
+            st = (s.string or "").strip()
+            if not st:
+                continue
+            try:
+                d = json.loads(st)
+                imgs = d.get("image") if isinstance(d, dict) else None
+                if isinstance(imgs, list) and imgs:
+                    fotos = [u for u in imgs if isinstance(u, str) and u.startswith("http")]
+                    break
+                if isinstance(imgs, str) and imgs.startswith("http"):
+                    fotos = [imgs]
+                    break
+            except Exception:
+                pass
+        if not fotos:
+            vistos_id = set()
+            for img_url in re.findall(r'https://resizedimgs\.zapimoveis\.com\.br/[^"\'\\\s]+', unesc):
+                chave = img_url.rsplit("/", 1)[-1]
+                if chave not in vistos_id:
+                    vistos_id.add(chave)
+                    fotos.append(img_url)
+
+        # Link maps
+        link_maps = None
+        iframe = soup.select_one('iframe[src*="maps"]')
+        if iframe and iframe.get("src"):
+            link_maps = iframe["src"]
+        else:
+            m_lat = re.search(r'"lat"\s*:\s*(-?\d+\.\d+)', unesc)
+            m_lon = re.search(r'"lon"\s*:\s*(-?\d+\.\d+)', unesc)
+            if m_lat and m_lon:
+                link_maps = f"https://www.google.com/maps?q={m_lat.group(1)},{m_lon.group(1)}"
+
+        # Tipo de imóvel (unitTypes / URL slug)
+        tipo_imovel = None
+        m_ut = re.search(r'"unitTypes"\s*:\s*\[\s*"([^"]+)"', unesc)
+        if m_ut:
+            tipo_map = {
+                "APARTMENT": "Apartamento",
+                "HOME": "Casa",
+                "CONDOMINIUM": "Casa de Condomínio",
+                "TWO_STORY_HOUSE": "Sobrado",
+                "PENTHOUSE": "Cobertura",
+                "KITNET": "Kitnet",
+                "FLAT": "Flat",
+                "RESIDENTIAL_ALLOTMENT_LAND": "Terreno",
+                "ALLOTMENT_LAND": "Terreno",
+                "COMMERCIAL_PROPERTY": "Comercial",
+            }
+            tipo_imovel = tipo_map.get(m_ut.group(1).upper(), m_ut.group(1))
+        if not tipo_imovel:
+            m_slug = re.search(r"/imovel/(?:venda|aluguel)-([a-z-]+?)-(?:\d+-quartos?|com-|em-)", self.url, re.I)
+            if m_slug:
+                tipo_imovel = " ".join(w.capitalize() for w in m_slug.group(1).split("-"))
+
+        return DadosImovel(
+            valor_imovel=valor_venda,
+            metragem=metragem,
+            url=self.url,
+            data_criacao=data_criacao,
+            banheiros=banheiros,
+            vagas=vagas,
+            quartos=quartos,
+            condominio=condominio,
+            endereco=endereco,
+            iptu=iptu,
+            titulo=titulo,
+            descricao=descricao,
+            caracteristicas=caracteristicas,
+            caracteristicas_privativa=priv,
+            caracteristicas_comum=comum,
+            link_maps=link_maps,
+            fotos=fotos,
+            tipo_imovel=tipo_imovel,
+        )
+
+    def _extrair_curl_sync(self) -> Optional[DadosImovel]:
+        try:
+            from curl_cffi import requests as cr
+        except ImportError:
+            return None
+        try:
+            resp = cr.get(self.url, impersonate="chrome", timeout=25)
+            if resp.status_code != 200:
+                return None
+            return self._parse_html_ssr(resp.text)
+        except Exception as e:
+            logger.debug("curl_cffi ZAP item erro (%s): %s", self.url, e)
+            return None
+
     async def extrair(self) -> DadosImovel:
         """
-        Acessa a URL e extrai os dados com tentativas automáticas em caso de falha.
+        Acessa a URL e extrai os dados (modo primário: curl_cffi; fallback: Playwright).
 
         Returns:
-            DadosImovel com os dados extraídos ou campo `erro` preenchido.
+            DadosImovel com os dados extraídos.
         """
+        if not self.proxy:
+            dados_curl = await asyncio.to_thread(self._extrair_curl_sync)
+            if dados_curl is not None:
+                logger.info("Dados ZAP extraídos via curl_cffi")
+                return dados_curl
+            logger.debug("curl_cffi falhou para %s; caindo para Playwright.", self.url)
+
+        await self._ensure_browser()
         for tentativa in range(1, self.MAX_RETRIES + 1):
             page = await self._context.new_page()
             try:

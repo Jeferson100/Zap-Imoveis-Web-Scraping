@@ -31,11 +31,52 @@ USER_AGENTS = [
 ]
 
 class TotalPageZap:
+    MAX_RETRIES = 2
+
     def __init__(self, headless=True):
         self.headless = headless
         self._user_agent = random.choice(USER_AGENTS)
 
     async def get_total_pages(self, url: str, imoveis_por_pagina: int = 30) -> int:
+        total = await asyncio.to_thread(self._get_total_pages_curl_sync, url, imoveis_por_pagina)
+        if total is not None:
+            logger.info("Total de páginas ZAP obtido via curl_cffi: %s", total)
+            return total
+        logger.warning("curl_cffi falhou no cálculo de páginas do ZAP. Caindo para Playwright.")
+        return await self._get_total_pages_playwright(url, imoveis_por_pagina=imoveis_por_pagina)
+
+    def _get_total_pages_curl_sync(self, url: str, imoveis_por_pagina: int = 30):
+        try:
+            from bs4 import BeautifulSoup
+            from curl_cffi import requests as cr
+        except ImportError:
+            return None
+
+        for tentativa in range(1, self.MAX_RETRIES + 1):
+            try:
+                resp = cr.get(url, impersonate="chrome", timeout=25)
+                if resp.status_code != 200:
+                    logger.warning("curl_cffi ZAP total_pages status %s (tentativa %s)", resp.status_code, tentativa)
+                    continue
+                html = resp.text
+                if any(m in html[:4000] for m in ("Attention Required", "Just a moment")):
+                    logger.warning("curl_cffi ZAP bloqueado por Cloudflare (tentativa %s)", tentativa)
+                    continue
+                soup = BeautifulSoup(html, "html.parser")
+                el = soup.select_one('[data-cy="rp-searchTitle-txt"]')
+                if el:
+                    texto_limpo = el.get_text(" ", strip=True).replace(".", "").replace(",", "")
+                    numeros = re.findall(r"\d+", texto_limpo)
+                    if numeros:
+                        total_imoveis = int(numeros[0])
+                        total_paginas = math.ceil(total_imoveis / imoveis_por_pagina)
+                        logger.info("Detectado (curl_cffi): %d imóveis -> %d páginas.", total_imoveis, total_paginas)
+                        return min(max(total_paginas, 1), 100)
+            except Exception as e:
+                logger.warning("curl_cffi ZAP total_pages erro (tentativa %s): %s", tentativa, e)
+        return None
+
+    async def _get_total_pages_playwright(self, url: str, imoveis_por_pagina: int = 30) -> int:
         async with Stealth().use_async(async_playwright()) as p:
             browser = await p.chromium.launch(
                 headless=self.headless,
