@@ -1,36 +1,35 @@
+"""Testes do pacote de avaliação de imagens (API atual).
+
+O arquivo antigo importava `CategoriaConservacao` e um pacote `subgrafos/` que
+não existem mais no repositório; foi reescrito para a estrutura vigente.
+Não acessa rede: `processar_todos_lotes` é substituído por um dublê.
+"""
+
 import asyncio
 import importlib
 import os
 import sys
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-if ROOT_DIR not in sys.path:
-    sys.path.insert(0, ROOT_DIR)
+SRC_DIR = os.path.join(ROOT_DIR, "src")
+for p in (ROOT_DIR, SRC_DIR):
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
-from src.agente_avaliacao_imagens.schemas import AnaliseImagens, CategoriaConservacao
-from src.agente_avaliacao_imagens.subgrafos.subgrafo_imagens import SubgrafoImagensState
+from agente_avaliacao_imagens.schemas import AnaliseImagens, SubgrafoImagensState
 
 subgrafo_imagens_module = importlib.import_module(
-    "src.agente_avaliacao_imagens.subgrafos.subgrafo_imagens"
+    "agente_avaliacao_imagens.subgrafo_imagens"
 )
 
 
-def test_analise_imagens_suporta_campos_de_conservacao():
+def test_analise_imagens_aceita_campos_tecnicos():
     analise = AnaliseImagens(
         score_conservacao=7.5,
         score_acabamento=6.0,
         score_potencial_reforma=8.0,
         confianca_imagem=8.5,
         imagem_aceitavel=True,
-        categorias_conservacao=[
-            CategoriaConservacao(
-                nome="pintura",
-                score=7.0,
-                severidade="BAIXA",
-                evidencias=["Pintura sem manchas aparentes"],
-                necessidade_reparo=False,
-            )
-        ],
         problemas_visiveis=[],
         pontos_fortes=["Boa iluminação"],
         observacoes="Imóvel com conservação regular.",
@@ -38,27 +37,42 @@ def test_analise_imagens_suporta_campos_de_conservacao():
 
     assert analise.confianca_imagem == 8.5
     assert analise.imagem_aceitavel is True
-    assert analise.categorias_conservacao[0].nome == "pintura"
+    assert analise.pontos_fortes == ["Boa iluminação"]
 
 
-def test_descrever_fotos_usa_url_direto(monkeypatch):
-    captured = {}
+def test_descrever_fotos_repassa_urls_e_incrementa_tentativa(monkeypatch):
+    capturado = {}
 
-    async def fake_enviar_vision(router_vision, content, model="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"):
-        captured["content"] = content
+    async def fake_processar_todos_lotes(urls, tamanho_lote):
+        capturado["urls"] = list(urls)
+        capturado["tamanho_lote"] = tamanho_lote
         return "descrição"
 
-    monkeypatch.setattr(subgrafo_imagens_module, "_enviar_vision", fake_enviar_vision)
-
-    state = SubgrafoImagensState(
-        fotos_urls=[
-            "https://www.chavesnamao.com.br/imn/1200x0800/N/75/imoveis/154808/41822648/sc-joinville-atiradores-rua-alberto-kroehne-apartamento-a-venda-3-quartos-69e93b5d-1.jpg"
-        ],
-        usar_url_direto=True,
+    monkeypatch.setattr(
+        subgrafo_imagens_module, "processar_todos_lotes", fake_processar_todos_lotes
     )
 
-    result = asyncio.run(subgrafo_imagens_module.descrever_fotos(state))
+    urls = ["https://example.com/a.jpg", "https://example.com/b.jpg"]
+    state = SubgrafoImagensState(fotos_urls=urls)
 
-    assert result["descricoes"] == ["descrição"]
-    assert captured["content"][1]["type"] == "image_url"
-    assert captured["content"][1]["image_url"]["url"] == state.fotos_urls[0]
+    resultado = asyncio.run(subgrafo_imagens_module.descrever_fotos(state))
+
+    assert resultado["descricao_foto"] == "descrição"
+    assert resultado["tentativa"] == 1
+    assert capturado["urls"] == urls
+
+
+def test_descrever_fotos_sem_urls_nao_chama_modelo(monkeypatch):
+    async def fake_processar_todos_lotes(urls, tamanho_lote):
+        raise AssertionError("não deveria chamar o modelo sem URLs")
+
+    monkeypatch.setattr(
+        subgrafo_imagens_module, "processar_todos_lotes", fake_processar_todos_lotes
+    )
+
+    resultado = asyncio.run(
+        subgrafo_imagens_module.descrever_fotos(SubgrafoImagensState(fotos_urls=[]))
+    )
+
+    assert resultado["descricao_foto"] == ""
+    assert resultado["tentativa"] == 1

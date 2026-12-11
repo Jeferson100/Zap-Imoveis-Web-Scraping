@@ -26,7 +26,8 @@ for p in (ROOT_DIR, SRC_DIR):
 from langgraph.graph import END, StateGraph
 
 from agente_avaliacao_imagens.schemas import AnaliseImagens, SubgrafoImagensState
-import agente_avaliacao_imagens.subgrafo_imagens as subgrafo_mod
+import importlib
+subgrafo_mod = importlib.import_module("agente_avaliacao_imagens.subgrafo_imagens")
 
 
 def _make_analise() -> AnaliseImagens:

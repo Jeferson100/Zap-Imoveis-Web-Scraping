@@ -4,6 +4,7 @@ import logging
 import asyncio
 import os
 from funcoes_limpando_dados_imoveis import (limpar_valor_iptu,
+                                            deduplicar_manter_fonte_prioritaria,
                                             limpar_banheiros, 
                                             limpar_metragem, 
                                             limpar_vagas,  
@@ -541,22 +542,26 @@ def limpando_dados(
                                         pais= pais
                                         ))
 
-    # Remove duplicatas
+    if MAPA_BAIRROS:
+        df_limpo['bairro'] = df_limpo['bairro'].apply(normalizar_bairros, args=(MAPA_BAIRROS,))
+        
+    if MAPA_CIDADES:
+        df_limpo.loc[df_limpo['cidade'].str.contains(MAPA_CIDADES, na=False), 'cidade'] = cidade_limpeza
+
+    # Remove duplicatas DEPOIS de unificar bairro/cidade. Antes, "Bairro X" e "X" contavam
+    # como unidades diferentes e as duas linhas sobreviviam para o mesmo imovel -- o
+    # p50_bairro e o treino contavam aquela unidade duas vezes. O desempate entre portais
+    # fica com o imovelweb, o unico que publica a idade (ver
+    # deduplicar_manter_fonte_prioritaria em funcoes_limpando_dados_imoveis).
     colunas_dedup = ['valor_imovel', 'rua', 'bairro', 'metragem', 'quartos', 'preco_por_m2', 'banheiros', 'lat', 'lng']
     
     colunas_dedup = [c for c in colunas_dedup if c in df_limpo.columns]  
 
     antes = len(df_limpo)
     
-    df_limpo = df_limpo.drop_duplicates(subset=colunas_dedup, keep='first').reset_index(drop=True)
+    df_limpo = deduplicar_manter_fonte_prioritaria(df_limpo, colunas_dedup)
     
     logger.info(f"Duplicatas removidas: {antes - len(df_limpo)} | Registros finais: {len(df_limpo)}")
-    
-    if MAPA_BAIRROS:
-        df_limpo['bairro'] = df_limpo['bairro'].apply(normalizar_bairros, args=(MAPA_BAIRROS,))
-        
-    if MAPA_CIDADES:
-        df_limpo.loc[df_limpo['cidade'].str.contains(MAPA_CIDADES, na=False), 'cidade'] = cidade_limpeza
         
     if filtro_bairro:
         df_limpo = df_limpo[df_limpo['bairro'].isin([filtro_bairro])]

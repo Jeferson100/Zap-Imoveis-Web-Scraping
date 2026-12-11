@@ -637,6 +637,69 @@ def limpar_idade(valor):
         return pd.NA
 
 
+# A idade do imovel so e publicada pelo imovelweb (medido: 45,9% das linhas desse portal,
+# 0,0% em chave_mao/olx/viva_real/zap). O dedup entre portais usa `keep='first'` sobre
+# frames concatenados com o imovelweb por ULTIMO, entao em toda duplicata entre portais a
+# linha descartada era justamente a unica com `idade` -- o rotulo do preditor de idade
+# sumia sem aviso. Este desempate explicito devolve a linha ao imovelweb.
+FONTE_PRIORITARIA_DEDUP = "imovelweb"
+COLUNA_ROTULO_PRIORITARIO = "idade"
+
+
+def deduplicar_manter_fonte_prioritaria(
+    df: pd.DataFrame,
+    colunas_dedup: List[str],
+    fonte_prioritaria: str = FONTE_PRIORITARIA_DEDUP,
+    coluna_rotulo: Optional[str] = COLUNA_ROTULO_PRIORITARIO,
+) -> pd.DataFrame:
+    """Remove duplicatas dando o desempate a `fonte_prioritaria`.
+
+    O resultado tem o MESMO numero de linhas e a MESMA ordem do
+    `drop_duplicates(subset=colunas_dedup, keep='first')`: cada grupo de duplicatas fica
+    na posicao da sua primeira ocorrencia. Muda apenas QUAL linha sobrevive dentro do
+    grupo -- passa a ser a da fonte prioritaria, que e a unica com `idade`. Sem coluna
+    `fonte` na base, o comportamento e identico ao antigo.
+
+    `coluna_rotulo` serve so para o log: informa quantos rotulos o desempate resgatou
+    (sem os parquets brutos por fonte, essa e a unica forma de medir o ganho).
+    """
+    chaves = [c for c in (colunas_dedup or []) if c in df.columns]
+    if df.empty or not chaves:
+        return df.reset_index(drop=True)
+
+    eh_prioritaria = pd.Series(False, index=df.index)
+    if "fonte" in df.columns:
+        eh_prioritaria = (
+            df["fonte"].astype(str).str.strip().str.lower()
+            == str(fonte_prioritaria).strip().lower()
+        )
+
+    # ngroup() numera os grupos na ordem da primeira ocorrencia -> o grupo fica na mesma
+    # posicao de antes e so o membro escolhido muda.
+    tmp = df.assign(
+        _grupo=df.groupby(chaves, dropna=False, sort=False).ngroup(),
+        _prioridade=(~eh_prioritaria).astype("int8"),
+    )
+    escolhido = (
+        tmp.sort_values(["_grupo", "_prioridade"], kind="stable")
+           .drop_duplicates(subset="_grupo", keep="first")
+           .sort_values("_grupo", kind="stable")
+    )
+
+    if coluna_rotulo and coluna_rotulo in df.columns:
+        primeiro = (tmp.drop_duplicates(subset="_grupo", keep="first")
+                       .set_index("_grupo")[coluna_rotulo])
+        agora = escolhido.set_index("_grupo")[coluna_rotulo]
+        resgatados = int((agora.notna() & primeiro.isna()).sum())
+        duplicados = int((tmp["_grupo"].value_counts() > 1).sum())
+        logger.info(
+            "Dedup: %d grupos duplicados | '%s' resgatada em %d deles (fonte prioritaria: %s)",
+            duplicados, coluna_rotulo, resgatados, fonte_prioritaria,
+        )
+
+    return escolhido.drop(columns=["_grupo", "_prioridade"]).reset_index(drop=True)
+
+
 def limpar_metragem(dados) -> float:
     try:
         if not dados:

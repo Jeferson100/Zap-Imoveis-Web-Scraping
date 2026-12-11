@@ -93,3 +93,20 @@ builder.add_edge("analisar_imagens_e_validar", "avaliar_flip")
 builder.add_edge("avaliar_flip", END)
 
 grafo_principal = builder.compile()
+
+
+async def avaliar_imovel_completo(estado: Dict[str, Any]) -> Dict[str, Any]:
+    """Pipeline completo: avaliação de imagens + validação + potencial de flip.
+
+    A etapa de imagens respeita `IMAGENS_JULGADOR` (`classificador`, `laya` ou
+    `llm`). Devolve as três análises para inspeção, com a de flip serializada.
+    """
+    resultado = await grafo_principal.ainvoke(EstadoGlobal(**estado))
+    flip = resultado.get("analise_flip")
+    if hasattr(flip, "model_dump"):
+        flip = flip.model_dump()
+    return {
+        "analise_imagens": resultado.get("analise_imagens"),
+        "analise_validacao": resultado.get("analise_validacao"),
+        "analise_flip": flip,
+    }

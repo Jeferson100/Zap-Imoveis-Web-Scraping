@@ -45,7 +45,6 @@ from shared.serialization import converter_numpy
 from .modelo_llm import criar_modelo_flip, modelo_flip_padrao
 from .schemas import AnalisePotencialFlip
 from .tools_flip import (
-    CUSTO_REFORMA_M2,
     MAX_FOTOS_TOOL,
     ROI_MINIMO,
     ajustar_saida_pela_regra,
@@ -208,7 +207,7 @@ def prompt_veredito(estado: LoopFlipState) -> str:
         f"REGRA_15PCT: passa_regra_15pct={m.get('passa_regra_15pct')} "
         f"(roi_conservador={m.get('roi_conservador')}, minimo={ROI_MINIMO})\n"
         f"CUSTO_REFORMA: {m.get('custo_reforma_estimado')} "
-        f"(R$ {CUSTO_REFORMA_M2}/m2), ja descontado do lucro em METRICAS_JSON\n"
+        f"(R$ {m.get('custo_reforma_por_m2')}/m2), ja descontado do lucro em METRICAS_JSON\n"
         f"RELATORIO_VISUAL={estado['relatorio_visual'] or '(sem fotos)'}\n"
         f"OBS_DADOS={json.dumps(estado.get('obs_dados', []), ensure_ascii=False)}\n"
         f"DESCRICAO={desc}{aviso}"

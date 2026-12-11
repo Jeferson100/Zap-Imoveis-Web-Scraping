@@ -7,6 +7,7 @@ import numpy as np
 from scipy.stats import pearsonr, spearmanr
 from pathlib import Path
 from app_streamlit_2 import gerar_pagina_predicao, CIDADE_POI
+from funcoes_limpando_dados_imoveis import deduplicar_manter_fonte_prioritaria
 import json
 
 FONTES_ZAP_VIVA = ['zap_imoveis', 'viva_real']
@@ -61,7 +62,10 @@ def carregar_mais_recentes_por_fonte(cidade_path: str, prefixo_name: str, base_d
     ]
     colunas_dedup = [c for c in colunas_dedup if c in df.columns]
 
-    df_limpo = df.drop_duplicates(subset=colunas_dedup, keep='first').reset_index(drop=True)
+    # Mesmo desempate do pipeline: a ordem de `mais_recentes_por_fonte` vem de glob()
+    # sem ordenar, entao o keep='first' antigo escolhia a fonte ao acaso entre maquinas
+    # -- e descartava justamente a linha do imovelweb, a unica com 'idade'.
+    df_limpo = deduplicar_manter_fonte_prioritaria(df, colunas_dedup)
 
     data_mais_recente = max(
         arquivo.stem.split('_')[-1]

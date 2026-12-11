@@ -73,7 +73,7 @@ async def avaliar_potencial_flip(state: GrafoPotencialFlipState) -> Dict[str, An
     prompt = PROMPT_AVALIAR_POTENCIAL_FLIP.format(
         dados_imovel=json.dumps(converter_numpy(state.dados_finais), indent=2, ensure_ascii=False),
         analise_imagens=(
-            state.analise_imagens.model_dump_json(indent=2)
+            json.dumps(state.analise_imagens.resumo(), ensure_ascii=False, indent=2)
             if state.analise_imagens else "N/A"
         ),
     )
@@ -116,7 +116,7 @@ async def refletor_potencial_flip(state: GrafoPotencialFlipState) -> Dict[str, A
         analise_json=state.analise.model_dump_json(indent=2),
         dados_imovel=json.dumps(converter_numpy(state.dados_finais), indent=2, ensure_ascii=False),
         analise_imagens=(
-            state.analise_imagens.model_dump_json(indent=2)
+            json.dumps(state.analise_imagens.resumo(), ensure_ascii=False, indent=2)
             if state.analise_imagens else "N/A"
         ),
         validacao_obs=state.validacao_obs or "N/A",

@@ -52,6 +52,25 @@ class MLflowManager:
     def is_conectado(self):
         return self._conectado
 
+    def conectar_sqlite(self, caminho=None):
+        """Backend SQLite local para tracing de agente.
+
+        `conectar()` tenta Databricks (ida a rede) e cai no store de ARQUIVOS,
+        que grava runs mas DESCARTA traces/spans. Sem sqlite nao ha como auditar
+        chamadas de ferramenta. Ja que quebra o mlflow 3.x, usar este metodo
+        quando o objetivo for tracing.
+        """
+        import mlflow
+
+        db = Path(caminho) if caminho else self.mlruns_dir / "mlflow.db"
+        db.parent.mkdir(parents=True, exist_ok=True)
+        mlflow.set_tracking_uri(f"sqlite:///{db.as_posix()}")
+        mlflow.set_experiment(self.nome_experimento)
+        self._conectado = True
+        print(f"[MLflow] SQLite: {db}")
+        print(f"[MLflow] Experimento: {self.nome_experimento}")
+        return db
+
     def get_tracking_uri(self):
         import mlflow
 

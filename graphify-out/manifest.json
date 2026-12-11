@@ -1,0 +1,824 @@
+{
+  "app/1_Joinville-Imoveis.py": {
+    "mtime": 1790345428.067284,
+    "seen": 1794592487.5268917,
+    "ast_hash": "03d627c6bfbd3774f468b89d54681cf6",
+    "semantic_hash": "03d627c6bfbd3774f468b89d54681cf6"
+  },
+  "app/2_Balneario-Camboriu-Imoveis.py": {
+    "mtime": 1790345428.0697773,
+    "seen": 1794592487.5268917,
+    "ast_hash": "f6cd066a51f58663ed35775d846cbf33",
+    "semantic_hash": "f6cd066a51f58663ed35775d846cbf33"
+  },
+  "app/3_Balneario-Picarras-Imoveis.py": {
+    "mtime": 1790345428.0718691,
+    "seen": 1794592487.5268917,
+    "ast_hash": "3867cd6db051e0c8ae5eca098e28cf0e",
+    "semantic_hash": "3867cd6db051e0c8ae5eca098e28cf0e"
+  },
+  "app/4_Blumenau-Imoveis.py": {
+    "mtime": 1790345428.0737956,
+    "seen": 1794592487.5268917,
+    "ast_hash": "2b6ddf6457e0fb203ca0017371bd741a",
+    "semantic_hash": "2b6ddf6457e0fb203ca0017371bd741a"
+  },
+  "app/5_Itajai-Imoveis.py": {
+    "mtime": 1790345428.0760345,
+    "seen": 1794592487.5268917,
+    "ast_hash": "af08eaabeb1937e1b31039407c6b5678",
+    "semantic_hash": "af08eaabeb1937e1b31039407c6b5678"
+  },
+  "app/6_Itapema-Imoveis.py": {
+    "mtime": 1790345428.0801692,
+    "seen": 1794592487.5268917,
+    "ast_hash": "56e341105bac26fbcb5c9dbe83cfc424",
+    "semantic_hash": "56e341105bac26fbcb5c9dbe83cfc424"
+  },
+  "app/7_Itapoa-Imoveis.py": {
+    "mtime": 1790345428.0821319,
+    "seen": 1794592487.5268917,
+    "ast_hash": "fa8cd5e1decac8b211b7f361740dcbdc",
+    "semantic_hash": "fa8cd5e1decac8b211b7f361740dcbdc"
+  },
+  "app/8_Jaragua-Imoveis.py": {
+    "mtime": 1790345428.08366,
+    "seen": 1794592487.5268917,
+    "ast_hash": "69912777ff8bd6e0dd35bf1aa35cb814",
+    "semantic_hash": "69912777ff8bd6e0dd35bf1aa35cb814"
+  },
+  "app/app_streamlit.py": {
+    "mtime": 1790345428.0888934,
+    "seen": 1794592487.5268917,
+    "ast_hash": "fd9431ba6b03091d6fb04bf94102723e",
+    "semantic_hash": "fd9431ba6b03091d6fb04bf94102723e"
+  },
+  "app/app_streamlit_2.py": {
+    "mtime": 1794317710.8432014,
+    "seen": 1794592487.5268917,
+    "ast_hash": "d566788002919b43ec890ebd1f6032a7",
+    "semantic_hash": "d566788002919b43ec890ebd1f6032a7"
+  },
+  "app/pages/10_Itapema-Imoveis.py": {
+    "mtime": 1790345428.1012857,
+    "seen": 1794592487.5268917,
+    "ast_hash": "ccc52a950e400ed3dd002cb17dc28269",
+    "semantic_hash": "ccc52a950e400ed3dd002cb17dc28269"
+  },
+  "app/pages/11_Sao-Paulo-Itaim-Bibi-Imoveis.py": {
+    "mtime": 1790345428.1033015,
+    "seen": 1794592487.5268917,
+    "ast_hash": "b7441fe8c4839fb0b06fb6f441eb6fc2",
+    "semantic_hash": "b7441fe8c4839fb0b06fb6f441eb6fc2"
+  },
+  "app/pages/12_Sao-Paulo-Jardins-Imoveis.py": {
+    "mtime": 1790345428.1053143,
+    "seen": 1794592487.5268917,
+    "ast_hash": "cf6e33a03dae6107fdf1037d739bc847",
+    "semantic_hash": "cf6e33a03dae6107fdf1037d739bc847"
+  },
+  "app/pages/13_Sao-Paulo-moema-Imoveis.py": {
+    "mtime": 1790345428.1073122,
+    "seen": 1794592487.5268917,
+    "ast_hash": "e3dc977c5ec921c63c8f9040e6486e98",
+    "semantic_hash": "e3dc977c5ec921c63c8f9040e6486e98"
+  },
+  "app/pages/14_Sao-Paulo-Pinheiros-Imoveis.py": {
+    "mtime": 1790345428.1093218,
+    "seen": 1794592487.5268917,
+    "ast_hash": "2f6a4247fde7aaaa524c8619db4a9f8c",
+    "semantic_hash": "2f6a4247fde7aaaa524c8619db4a9f8c"
+  },
+  "app/pages/15_Sao-Paulo-Bela-Vista-Imoveis.py": {
+    "mtime": 1790345428.1113245,
+    "seen": 1794592487.5268917,
+    "ast_hash": "916bccb8805d6028ac96a09558d6bfce",
+    "semantic_hash": "916bccb8805d6028ac96a09558d6bfce"
+  },
+  "app/pages/16_Sao-Paulo-Paraiso-Imoveis.py": {
+    "mtime": 1790345428.1138341,
+    "seen": 1794592487.5268917,
+    "ast_hash": "d52d1cf1b80f72c1dcba518fbe50edd4",
+    "semantic_hash": "d52d1cf1b80f72c1dcba518fbe50edd4"
+  },
+  "app/pages/17_Sao-Paulo-Santana-Imoveis.py": {
+    "mtime": 1790345428.1163857,
+    "seen": 1794592487.5268917,
+    "ast_hash": "50d1ca251d5ac1429e361da904640772",
+    "semantic_hash": "50d1ca251d5ac1429e361da904640772"
+  },
+  "app/pages/18_Sao-Paulo-Perdizes-Imoveis.py": {
+    "mtime": 1790345428.1173966,
+    "seen": 1794592487.5268917,
+    "ast_hash": "34440d21c04d7a87a569eb9c63f01659",
+    "semantic_hash": "34440d21c04d7a87a569eb9c63f01659"
+  },
+  "app/pages/19_Sao-Paulo-Vila-Andrade-Imoveis.py": {
+    "mtime": 1790345428.1203978,
+    "seen": 1794592487.5268917,
+    "ast_hash": "84bc9f6abd715af338a533293795ee97",
+    "semantic_hash": "84bc9f6abd715af338a533293795ee97"
+  },
+  "app/pages/20_Sao-Paulo-Vila-Mariana-Imoveis.py": {
+    "mtime": 1790345428.1213975,
+    "seen": 1794592487.5268917,
+    "ast_hash": "8a8fd6deb0409f6ddd776b51e814905b",
+    "semantic_hash": "8a8fd6deb0409f6ddd776b51e814905b"
+  },
+  "app/pages/21_Rio-de-Janeiro-Leblon-Imoveis.py": {
+    "mtime": 1790345428.1240458,
+    "seen": 1794592487.5268917,
+    "ast_hash": "32fb41a69909d4bc5d99c5e0e13aff2a",
+    "semantic_hash": "32fb41a69909d4bc5d99c5e0e13aff2a"
+  },
+  "app/pages/22_Rio-de-Janeiro-Lagoa-Imoveis.py": {
+    "mtime": 1790345428.1261668,
+    "seen": 1794592487.5268917,
+    "ast_hash": "95a8b59a9bbd89ebcf7428d456daf343",
+    "semantic_hash": "95a8b59a9bbd89ebcf7428d456daf343"
+  },
+  "app/pages/23_Rio-de-Janeiro-Botafogo-Imoveis.py": {
+    "mtime": 1790345428.1277454,
+    "seen": 1794592487.5268917,
+    "ast_hash": "93e4208acf1bd714215b9d2522838814",
+    "semantic_hash": "93e4208acf1bd714215b9d2522838814"
+  },
+  "app/pages/24_Rio-de-Janeiro-Barra-Tijuca-Imoveis.py": {
+    "mtime": 1790345428.1296794,
+    "seen": 1794592487.5268917,
+    "ast_hash": "d8630659228768e6377a5114af112c60",
+    "semantic_hash": "d8630659228768e6377a5114af112c60"
+  },
+  "app/pages/25_Rio-de-Janeiro-Ipanema-Imoveis.py": {
+    "mtime": 1790345428.1318715,
+    "seen": 1794592487.5268917,
+    "ast_hash": "bf79bd64c822dcaf459865649e45068f",
+    "semantic_hash": "bf79bd64c822dcaf459865649e45068f"
+  },
+  "app/pages/26_Rio-de-Janeiro-Flamengo-Imoveis.py": {
+    "mtime": 1790345428.1349237,
+    "seen": 1794592487.5268917,
+    "ast_hash": "27ece7d1f60b05999f1fc1832683d57a",
+    "semantic_hash": "27ece7d1f60b05999f1fc1832683d57a"
+  },
+  "app/pages/27_Rio-de-Janeiro-Copacabana-Imoveis.py": {
+    "mtime": 1790345428.1373487,
+    "seen": 1794592487.5268917,
+    "ast_hash": "c563ccb8bbc27ddb0a6eadd7a9d9e633",
+    "semantic_hash": "c563ccb8bbc27ddb0a6eadd7a9d9e633"
+  },
+  "app/pages/28_Rio-de-Janeiro-Laranjeiras-Imoveis.py": {
+    "mtime": 1790345428.1400268,
+    "seen": 1794592487.5268917,
+    "ast_hash": "fc621aaecc6247da15dab9c3f706381e",
+    "semantic_hash": "fc621aaecc6247da15dab9c3f706381e"
+  },
+  "app/pages/29_Rio-de-Janeiro-Recreio-Banderantes-Imoveis.py": {
+    "mtime": 1790345428.1438344,
+    "seen": 1794592487.5268917,
+    "ast_hash": "bb9016ff93441823d56aacc31c935e52",
+    "semantic_hash": "bb9016ff93441823d56aacc31c935e52"
+  },
+  "app/pages/2_Balneario-Camboriu-Imoveis.py": {
+    "mtime": 1790345428.1466603,
+    "seen": 1794592487.5268917,
+    "ast_hash": "79a1e5689c3313602a96c02e7decef70",
+    "semantic_hash": "79a1e5689c3313602a96c02e7decef70"
+  },
+  "app/pages/30_Rio-de-Janeiro-Tijuca-Imoveis.py": {
+    "mtime": 1790345428.1490128,
+    "seen": 1794592487.5268917,
+    "ast_hash": "981832a7795a29dc8d023abaf4d79ab1",
+    "semantic_hash": "981832a7795a29dc8d023abaf4d79ab1"
+  },
+  "app/pages/3_Balneario-Picaras-Imoveis.py": {
+    "mtime": 1790345428.1513417,
+    "seen": 1794592487.5268917,
+    "ast_hash": "e4d7d78698f62b77388b8a5127f494ea",
+    "semantic_hash": "e4d7d78698f62b77388b8a5127f494ea"
+  },
+  "app/pages/4_Jaragua-Do-Sul-Imoveis.py": {
+    "mtime": 1790345428.153155,
+    "seen": 1794592487.5268917,
+    "ast_hash": "3649488acf6385dc6b0d5721bd545b71",
+    "semantic_hash": "3649488acf6385dc6b0d5721bd545b71"
+  },
+  "app/pages/5_Florianopolis-Imoveis.py": {
+    "mtime": 1790345428.1550443,
+    "seen": 1794592487.5268917,
+    "ast_hash": "771a83554e6081ba408dba3425fedeaf",
+    "semantic_hash": "771a83554e6081ba408dba3425fedeaf"
+  },
+  "app/pages/6_Blumenau-Imoveis.py": {
+    "mtime": 1790345428.1570973,
+    "seen": 1794592487.5268917,
+    "ast_hash": "b415675fd36a48fb25a9c10af218bcfe",
+    "semantic_hash": "b415675fd36a48fb25a9c10af218bcfe"
+  },
+  "app/pages/7_Itajai-Imoveis.py": {
+    "mtime": 1790345428.1599112,
+    "seen": 1794592487.5268917,
+    "ast_hash": "b470aa67ade1b3cec49a340e46baab14",
+    "semantic_hash": "b470aa67ade1b3cec49a340e46baab14"
+  },
+  "app/pages/8_Curitiba-Imoveis.py": {
+    "mtime": 1790345428.1615946,
+    "seen": 1794592487.5268917,
+    "ast_hash": "3637b14ab7579367faaa9ad165bfb2e9",
+    "semantic_hash": "3637b14ab7579367faaa9ad165bfb2e9"
+  },
+  "app/pages/9_Itapoa-Imoveis.py": {
+    "mtime": 1790345428.1631162,
+    "seen": 1794592487.5268917,
+    "ast_hash": "9258ad8974dc96ad4797bfe2a37a787e",
+    "semantic_hash": "9258ad8974dc96ad4797bfe2a37a787e"
+  },
+  "scripts/avaliar_modelo.py": {
+    "mtime": 1793105336.7166867,
+    "seen": 1794592487.5268917,
+    "ast_hash": "ac4bfb8122460bc52b3945111c7f9e19",
+    "semantic_hash": "ac4bfb8122460bc52b3945111c7f9e19"
+  },
+  "scripts/exportar_dados.py": {
+    "mtime": 1792194675.6237512,
+    "seen": 1794592487.5268917,
+    "ast_hash": "85f1ff46bbb94c851266ef9f9524a092",
+    "semantic_hash": "85f1ff46bbb94c851266ef9f9524a092"
+  },
+  "scripts/exportar_modelo_js.py": {
+    "mtime": 1794502111.1693528,
+    "seen": 1794592487.5268917,
+    "ast_hash": "9f61c6d079a3cc6783ec4764f6c5eb9c",
+    "semantic_hash": "9f61c6d079a3cc6783ec4764f6c5eb9c"
+  },
+  "scripts/exportar_modelo_onnx.py": {
+    "mtime": 1790345433.1753373,
+    "seen": 1794592487.5268917,
+    "ast_hash": "81074d0d44121cbd25b0addac5a1335e",
+    "semantic_hash": "81074d0d44121cbd25b0addac5a1335e"
+  },
+  "scripts/exportar_pois.py": {
+    "mtime": 1791217894.782783,
+    "seen": 1794592487.5268917,
+    "ast_hash": "38daa8cf14f794613d85c95eebdf1959",
+    "semantic_hash": "38daa8cf14f794613d85c95eebdf1959"
+  },
+  "scripts/exportar_site.py": {
+    "mtime": 1792506102.4973214,
+    "seen": 1794592487.5268917,
+    "ast_hash": "ec6e112e3b04fecb346761ae0c42ef37",
+    "semantic_hash": "ec6e112e3b04fecb346761ae0c42ef37"
+  },
+  "scripts/gerar_features_modelo.py": {
+    "mtime": 1794502111.171623,
+    "seen": 1794592487.5268917,
+    "ast_hash": "c43326b298b48e853f0b164e93888abb",
+    "semantic_hash": "c43326b298b48e853f0b164e93888abb"
+  },
+  "scripts/rodar_react_flip.py": {
+    "mtime": 1793107575.4015188,
+    "seen": 1794592487.5268917,
+    "ast_hash": "deeaba566fc42c924b1beb4c5a2fbaa7",
+    "semantic_hash": "deeaba566fc42c924b1beb4c5a2fbaa7"
+  },
+  "scripts/treinar_classificador_fotos.py": {
+    "mtime": 1793105687.5208004,
+    "seen": 1794592487.5268917,
+    "ast_hash": "21accab18d22f45e41ddf19c0bf238ef",
+    "semantic_hash": "21accab18d22f45e41ddf19c0bf238ef"
+  },
+  "scripts/validar_site.py": {
+    "mtime": 1792506102.4983978,
+    "seen": 1794592487.5268917,
+    "ast_hash": "f2b02b528d93481f21db332bf0cefa9a",
+    "semantic_hash": "f2b02b528d93481f21db332bf0cefa9a"
+  },
+  "src/__init__.py": {
+    "mtime": 1790597263.1913903,
+    "seen": 1794592487.5268917,
+    "ast_hash": "f2ad5dac0cdef5bffc0047902601533f",
+    "semantic_hash": "f2ad5dac0cdef5bffc0047902601533f"
+  },
+  "src/agente_avaliacao_imagens/__init__.py": {
+    "mtime": 1794576627.267108,
+    "seen": 1794592487.5268917,
+    "ast_hash": "512c3d5619e29bdd44a58bd3e078d04e",
+    "semantic_hash": "512c3d5619e29bdd44a58bd3e078d04e"
+  },
+  "src/agente_avaliacao_imagens/classificacao_dgemma.py": {
+    "mtime": 1790873615.4619203,
+    "seen": 1794592487.5268917,
+    "ast_hash": "3f390554ed316f9ed9680541e0a819cb",
+    "semantic_hash": "3f390554ed316f9ed9680541e0a819cb"
+  },
+  "src/agente_avaliacao_imagens/config.py": {
+    "mtime": 1794576627.2685819,
+    "seen": 1794592487.5268917,
+    "ast_hash": "7fc1bc9f833bb5b492d78a786af698f0",
+    "semantic_hash": "7fc1bc9f833bb5b492d78a786af698f0"
+  },
+  "src/agente_avaliacao_imagens/julgador_classificador.py": {
+    "mtime": 1794587347.2105553,
+    "seen": 1794592487.5268917,
+    "ast_hash": "e1d59baeb5f83e0cf7f4d4db698e5b6a",
+    "semantic_hash": "e1d59baeb5f83e0cf7f4d4db698e5b6a"
+  },
+  "src/agente_avaliacao_imagens/julgador_laya.py": {
+    "mtime": 1794334946.24869,
+    "seen": 1794592487.5268917,
+    "ast_hash": "1c8cef7bdd6ddbc320f36454a4740ad0",
+    "semantic_hash": "1c8cef7bdd6ddbc320f36454a4740ad0"
+  },
+  "src/agente_avaliacao_imagens/prompts.py": {
+    "mtime": 1790345433.336101,
+    "seen": 1794592487.5268917,
+    "ast_hash": "23cb3e235e8b75f1b96fc0e75074b219",
+    "semantic_hash": "23cb3e235e8b75f1b96fc0e75074b219"
+  },
+  "src/agente_avaliacao_imagens/retry_handler.py": {
+    "mtime": 1790345433.3371103,
+    "seen": 1794592487.5268917,
+    "ast_hash": "930493ee3c7c251150b836551f702759",
+    "semantic_hash": "930493ee3c7c251150b836551f702759"
+  },
+  "src/agente_avaliacao_imagens/schemas.py": {
+    "mtime": 1794587347.2095532,
+    "seen": 1794592487.5268917,
+    "ast_hash": "5b3c85311577f8e134e5db4d8a3bcbc6",
+    "semantic_hash": "5b3c85311577f8e134e5db4d8a3bcbc6"
+  },
+  "src/agente_avaliacao_imagens/subgrafo_imagens.py": {
+    "mtime": 1794576627.273687,
+    "seen": 1794592487.5268917,
+    "ast_hash": "f1848d88a7562f71190d5ed29ba2845f",
+    "semantic_hash": "f1848d88a7562f71190d5ed29ba2845f"
+  },
+  "src/agente_avaliacao_imagens/utils.py": {
+    "mtime": 1792000392.1749003,
+    "seen": 1794592487.5268917,
+    "ast_hash": "7763467e4a2ac7de4610de7001680321",
+    "semantic_hash": "7763467e4a2ac7de4610de7001680321"
+  },
+  "src/agente_potencial_flip/__init__.py": {
+    "mtime": 1794591064.0351033,
+    "seen": 1794592487.5268917,
+    "ast_hash": "a4f7e7e2682a54604c5b9d393e6602aa",
+    "semantic_hash": "a4f7e7e2682a54604c5b9d393e6602aa"
+  },
+  "src/agente_potencial_flip/deep_agent_flip.py": {
+    "mtime": 1792762038.174891,
+    "seen": 1794592487.5268917,
+    "ast_hash": "bd2ac236debc6021acafb5875a718aa2",
+    "semantic_hash": "bd2ac236debc6021acafb5875a718aa2"
+  },
+  "src/agente_potencial_flip/grafo_potencial_flip.py": {
+    "mtime": 1794576627.278031,
+    "seen": 1794592487.5268917,
+    "ast_hash": "a6dcb249cc3fa4e65bb4e7a7ade692f5",
+    "semantic_hash": "a6dcb249cc3fa4e65bb4e7a7ade692f5"
+  },
+  "src/agente_potencial_flip/grafo_principal.py": {
+    "mtime": 1794576627.2800295,
+    "seen": 1794592487.5268917,
+    "ast_hash": "679fa6fb5c1a39b82e8995c32cc15eaf",
+    "semantic_hash": "679fa6fb5c1a39b82e8995c32cc15eaf"
+  },
+  "src/agente_potencial_flip/langgraph_flip.py": {
+    "mtime": 1794591073.7736096,
+    "seen": 1794592487.5268917,
+    "ast_hash": "a304616fd7d3888ee8ac421596031c79",
+    "semantic_hash": "a304616fd7d3888ee8ac421596031c79"
+  },
+  "src/agente_potencial_flip/modelo_llm.py": {
+    "mtime": 1794576627.282542,
+    "seen": 1794592487.5268917,
+    "ast_hash": "794cd55842b66f5bb2f111c15674d178",
+    "semantic_hash": "794cd55842b66f5bb2f111c15674d178"
+  },
+  "src/agente_potencial_flip/prompts.py": {
+    "mtime": 1794587347.213344,
+    "seen": 1794592487.5268917,
+    "ast_hash": "369253e54a24089c78b194416acb86e2",
+    "semantic_hash": "369253e54a24089c78b194416acb86e2"
+  },
+  "src/agente_potencial_flip/react_agent_flip.py": {
+    "mtime": 1793209001.687433,
+    "seen": 1794592487.5268917,
+    "ast_hash": "559882ec44957a707b5b6692d2658c7b",
+    "semantic_hash": "559882ec44957a707b5b6692d2658c7b"
+  },
+  "src/agente_potencial_flip/schemas.py": {
+    "mtime": 1790345433.3519835,
+    "seen": 1794592487.5278912,
+    "ast_hash": "ceb99dbbeeac2f94a91e35f28cd2aacb",
+    "semantic_hash": "ceb99dbbeeac2f94a91e35f28cd2aacb"
+  },
+  "src/agente_potencial_flip/tools_flip.py": {
+    "mtime": 1794591518.3466222,
+    "seen": 1794592487.5278912,
+    "ast_hash": "962e85388415a0ac6c548f19a7fb67b4",
+    "semantic_hash": "962e85388415a0ac6c548f19a7fb67b4"
+  },
+  "src/agente_potencial_flip/trace_flip.py": {
+    "mtime": 1793106034.7519743,
+    "seen": 1794592487.5278912,
+    "ast_hash": "2d50142fff4411645038c4d191dba5ea",
+    "semantic_hash": "2d50142fff4411645038c4d191dba5ea"
+  },
+  "src/agente_validacao/__init__.py": {
+    "mtime": 1790345433.3541243,
+    "seen": 1794592487.5278912,
+    "ast_hash": "2596b8db9071731a6ca34388144f12c6",
+    "semantic_hash": "2596b8db9071731a6ca34388144f12c6"
+  },
+  "src/agente_validacao/prompts.py": {
+    "mtime": 1790345433.356129,
+    "seen": 1794592487.5278912,
+    "ast_hash": "03d07661f9507dd7dabcd3b8f35e53ff",
+    "semantic_hash": "03d07661f9507dd7dabcd3b8f35e53ff"
+  },
+  "src/agente_validacao/schemas.py": {
+    "mtime": 1790345433.3581264,
+    "seen": 1794592487.5278912,
+    "ast_hash": "2d127030dfd68fe0eca30592fe6361b9",
+    "semantic_hash": "2d127030dfd68fe0eca30592fe6361b9"
+  },
+  "src/agente_validacao/subgrafo_validacao.py": {
+    "mtime": 1792000364.990561,
+    "seen": 1794592487.5278912,
+    "ast_hash": "b0e1b0d69e10ee3695e4a4ef94a3a98f",
+    "semantic_hash": "b0e1b0d69e10ee3695e4a4ef94a3a98f"
+  },
+  "src/calibracao.py": {
+    "mtime": 1794502111.17383,
+    "seen": 1794592487.5278912,
+    "ast_hash": "e0c3fba574c8aaa318982fbcc32ebc59",
+    "semantic_hash": "e0c3fba574c8aaa318982fbcc32ebc59"
+  },
+  "src/classificador_fotos.py": {
+    "mtime": 1793105080.403313,
+    "seen": 1794592487.5278912,
+    "ast_hash": "61a6d0beb5e71a50946e7863e1835cac",
+    "semantic_hash": "61a6d0beb5e71a50946e7863e1835cac"
+  },
+  "src/clean_y.py": {
+    "mtime": 1790345433.3624625,
+    "seen": 1794592487.5278912,
+    "ast_hash": "c55a066e0760d0fe5b836e83f685d5ca",
+    "semantic_hash": "c55a066e0760d0fe5b836e83f685d5ca"
+  },
+  "src/config_features.py": {
+    "mtime": 1794317710.8449695,
+    "seen": 1794592487.5278912,
+    "ast_hash": "ac7b6d4fe6a3c8be13320020632acf99",
+    "semantic_hash": "ac7b6d4fe6a3c8be13320020632acf99"
+  },
+  "src/criando_indices_individuais.py": {
+    "mtime": 1790345433.3665192,
+    "seen": 1794592487.5278912,
+    "ast_hash": "1fcfc495b16a1ab7d02e41dea404921b",
+    "semantic_hash": "1fcfc495b16a1ab7d02e41dea404921b"
+  },
+  "src/extrair_topicos_descricao.py": {
+    "mtime": 1790345433.3685584,
+    "seen": 1794592487.5278912,
+    "ast_hash": "c644f17f6d4fe0a2fc90e99b89692214",
+    "semantic_hash": "c644f17f6d4fe0a2fc90e99b89692214"
+  },
+  "src/funcoes_engenharia_features.py": {
+    "mtime": 1794502111.176973,
+    "seen": 1794592487.5278912,
+    "ast_hash": "33a4e93e55c1b24f40e3771b61fdc597",
+    "semantic_hash": "33a4e93e55c1b24f40e3771b61fdc597"
+  },
+  "src/funcoes_limpando_dados_imoveis.py": {
+    "mtime": 1790617232.247831,
+    "seen": 1794592487.5278912,
+    "ast_hash": "6c03c78cd6d32c978151fa0371481ae8",
+    "semantic_hash": "6c03c78cd6d32c978151fa0371481ae8"
+  },
+  "src/intervalo_predicao.py": {
+    "mtime": 1790345433.376611,
+    "seen": 1794592487.5278912,
+    "ast_hash": "153474b917b9dd70e9713eb0cafbc59c",
+    "semantic_hash": "153474b917b9dd70e9713eb0cafbc59c"
+  },
+  "src/melhor_modelo_geral.py": {
+    "mtime": 1794576626.354883,
+    "seen": 1794592487.5278912,
+    "ast_hash": "c30d6f6bdefa0d301787505964ce5c89",
+    "semantic_hash": "c30d6f6bdefa0d301787505964ce5c89"
+  },
+  "src/metricas_fotos.py": {
+    "mtime": 1792774801.512711,
+    "seen": 1794592487.5278912,
+    "ast_hash": "6a29005eff10e9df53cf850efe085939",
+    "semantic_hash": "6a29005eff10e9df53cf850efe085939"
+  },
+  "src/mlflow_manager.py": {
+    "mtime": 1790345433.3815258,
+    "seen": 1794592487.5278912,
+    "ast_hash": "ab9bde230fee5d52a6ea5f785ea5d89f",
+    "semantic_hash": "ab9bde230fee5d52a6ea5f785ea5d89f"
+  },
+  "src/otimizador_optuna.py": {
+    "mtime": 1794403723.9070761,
+    "seen": 1794592487.5278912,
+    "ast_hash": "2b168d225efd184d2729ce223a3cfed2",
+    "semantic_hash": "2b168d225efd184d2729ce223a3cfed2"
+  },
+  "src/preco_imoveis_model_analysis.py": {
+    "mtime": 1790345433.3850482,
+    "seen": 1794592487.5278912,
+    "ast_hash": "5489a58dd6db117f5d76dcbd63a03e93",
+    "semantic_hash": "5489a58dd6db117f5d76dcbd63a03e93"
+  },
+  "src/predicao_preco_imoveis.py": {
+    "mtime": 1790345433.38757,
+    "seen": 1794592487.5278912,
+    "ast_hash": "9bc3d93fdab680898d552a750723949a",
+    "semantic_hash": "9bc3d93fdab680898d552a750723949a"
+  },
+  "src/preprocessador.py": {
+    "mtime": 1794576626.3568804,
+    "seen": 1794592487.5278912,
+    "ast_hash": "6b502787c42c9be1986ca125092aa9d6",
+    "semantic_hash": "6b502787c42c9be1986ca125092aa9d6"
+  },
+  "src/roteador_llms/__init__.py": {
+    "mtime": 1792170924.6949492,
+    "seen": 1794592487.5278912,
+    "ast_hash": "82408e658440e74af516755e5ac9178b",
+    "semantic_hash": "82408e658440e74af516755e5ac9178b"
+  },
+  "src/roteador_llms/listar_modelos.py": {
+    "mtime": 1792004427.019363,
+    "seen": 1794592487.5278912,
+    "ast_hash": "d2ec1aa3360a7651ab95c05a1ff36bee",
+    "semantic_hash": "d2ec1aa3360a7651ab95c05a1ff36bee"
+  },
+  "src/roteador_llms/roteador_api_nvidia.py": {
+    "mtime": 1790345433.3943937,
+    "seen": 1794592487.5278912,
+    "ast_hash": "0e0467f4f78e2cd13cf13749aee08e20",
+    "semantic_hash": "0e0467f4f78e2cd13cf13749aee08e20"
+  },
+  "src/roteador_llms/roteador_cerebras.py": {
+    "mtime": 1790345433.3961108,
+    "seen": 1794592487.5278912,
+    "ast_hash": "ef7d6871587928d65f6a77c33040cd4d",
+    "semantic_hash": "ef7d6871587928d65f6a77c33040cd4d"
+  },
+  "src/roteador_llms/roteador_groq.py": {
+    "mtime": 1790345433.3981102,
+    "seen": 1794592487.5278912,
+    "ast_hash": "7dcca88a729dfc35d21f9186880fd02f",
+    "semantic_hash": "7dcca88a729dfc35d21f9186880fd02f"
+  },
+  "src/roteador_llms/roteador_huggingface.py": {
+    "mtime": 1790345433.4001098,
+    "seen": 1794592487.5278912,
+    "ast_hash": "ac8daf3c35e347c49a273f1fbb477129",
+    "semantic_hash": "ac8daf3c35e347c49a273f1fbb477129"
+  },
+  "src/roteador_llms/roteador_langchain_nvidia.py": {
+    "mtime": 1790345433.4021108,
+    "seen": 1794592487.5278912,
+    "ast_hash": "9dcca5a01df61af763c2860ef45ef7b1",
+    "semantic_hash": "9dcca5a01df61af763c2860ef45ef7b1"
+  },
+  "src/roteador_llms/roteador_llms.py": {
+    "mtime": 1792068535.2649546,
+    "seen": 1794592487.5278912,
+    "ast_hash": "d66875dd5d0d4bcad72ac53d7bb7c2fc",
+    "semantic_hash": "d66875dd5d0d4bcad72ac53d7bb7c2fc"
+  },
+  "src/roteador_llms/roteador_openai_nvidia.py": {
+    "mtime": 1790345433.4065368,
+    "seen": 1794592487.5278912,
+    "ast_hash": "10f6337bc16bcc23644f76afbaf17e32",
+    "semantic_hash": "10f6337bc16bcc23644f76afbaf17e32"
+  },
+  "src/roteador_llms/roteador_openrouter.py": {
+    "mtime": 1790345433.4085844,
+    "seen": 1794592487.5278912,
+    "ast_hash": "089fab9e1438d24df8f6dee5aeaa6b93",
+    "semantic_hash": "089fab9e1438d24df8f6dee5aeaa6b93"
+  },
+  "src/roteador_llms/roteador_zai.py": {
+    "mtime": 1790345433.4100916,
+    "seen": 1794592487.5278912,
+    "ast_hash": "372c84c4bbeb2068fb3a65649a0202ae",
+    "semantic_hash": "372c84c4bbeb2068fb3a65649a0202ae"
+  },
+  "src/roteador_llms/selecao_modelos.py": {
+    "mtime": 1792170924.696021,
+    "seen": 1794592487.5278912,
+    "ast_hash": "aac115c448674cb288a4e546f59391a2",
+    "semantic_hash": "aac115c448674cb288a4e546f59391a2"
+  },
+  "src/scraping_zap_imoveis/__init__.py": {
+    "mtime": 1790345433.4114258,
+    "seen": 1794592487.5278912,
+    "ast_hash": "d3478ba627e1a60f4dded3292bd2fd85",
+    "semantic_hash": "d3478ba627e1a60f4dded3292bd2fd85"
+  },
+  "src/scraping_zap_imoveis/chave_mao_coleta.py": {
+    "mtime": 1790345433.414302,
+    "seen": 1794592487.5278912,
+    "ast_hash": "dce4bf4374f3169692bc31d7b35e60f9",
+    "semantic_hash": "dce4bf4374f3169692bc31d7b35e60f9"
+  },
+  "src/scraping_zap_imoveis/extrair_dados_chave_mao_playwright.py": {
+    "mtime": 1790345433.416421,
+    "seen": 1794592487.5278912,
+    "ast_hash": "1de814026ae7e485b57a666081bf9c74",
+    "semantic_hash": "1de814026ae7e485b57a666081bf9c74"
+  },
+  "src/scraping_zap_imoveis/extrair_dados_chave_mao_playwright_async.py": {
+    "mtime": 1790597263.1947613,
+    "seen": 1794592487.5278912,
+    "ast_hash": "52c09f3f7e69c5e44b63f2542d367d32",
+    "semantic_hash": "52c09f3f7e69c5e44b63f2542d367d32"
+  },
+  "src/scraping_zap_imoveis/extrair_dados_chave_mao_playwright_async_v2.py": {
+    "mtime": 1790345433.4214363,
+    "seen": 1794592487.5278912,
+    "ast_hash": "1fa09b5365fea7fbeaab4d348e7178a7",
+    "semantic_hash": "1fa09b5365fea7fbeaab4d348e7178a7"
+  },
+  "src/scraping_zap_imoveis/extrair_dados_imovelweb_playwright_async.py": {
+    "mtime": 1790617183.7436302,
+    "seen": 1794592487.5278912,
+    "ast_hash": "26053e297406461b5047beea5c2b8758",
+    "semantic_hash": "26053e297406461b5047beea5c2b8758"
+  },
+  "src/scraping_zap_imoveis/extrair_dados_olx_playwright_async.py": {
+    "mtime": 1793713947.1180005,
+    "seen": 1794592487.5278912,
+    "ast_hash": "f87e815cf6ed67b11d7120b1a9e3831f",
+    "semantic_hash": "f87e815cf6ed67b11d7120b1a9e3831f"
+  },
+  "src/scraping_zap_imoveis/extrair_dados_vivareal_playwright_async.py": {
+    "mtime": 1793799385.5032518,
+    "seen": 1794592487.5278912,
+    "ast_hash": "64c3b3ccf6ee7f1bdd0ac2d6679f0900",
+    "semantic_hash": "64c3b3ccf6ee7f1bdd0ac2d6679f0900"
+  },
+  "src/scraping_zap_imoveis/extrair_dados_zap_imoveis_playwright.py": {
+    "mtime": 1790345433.432691,
+    "seen": 1794592487.5278912,
+    "ast_hash": "d83c4cd643e45f291b0b6393b46fb2bb",
+    "semantic_hash": "d83c4cd643e45f291b0b6393b46fb2bb"
+  },
+  "src/scraping_zap_imoveis/extrair_dados_zap_imoveis_playwright_async.py": {
+    "mtime": 1793799378.851586,
+    "seen": 1794592487.5278912,
+    "ast_hash": "20a4610d1b0db4e013c75be2b440e818",
+    "semantic_hash": "20a4610d1b0db4e013c75be2b440e818"
+  },
+  "src/scraping_zap_imoveis/imovelweb_coleta.py": {
+    "mtime": 1790345433.4362786,
+    "seen": 1794592487.5278912,
+    "ast_hash": "6d0f7485fdc8a0f524fbba37484186bc",
+    "semantic_hash": "6d0f7485fdc8a0f524fbba37484186bc"
+  },
+  "src/scraping_zap_imoveis/link_anuncios_chave_mao_playwright.py": {
+    "mtime": 1790345433.4392877,
+    "seen": 1794592487.5278912,
+    "ast_hash": "e9072a1e920c7f5084ba8ad2f283594c",
+    "semantic_hash": "e9072a1e920c7f5084ba8ad2f283594c"
+  },
+  "src/scraping_zap_imoveis/link_anuncios_chave_mao_playwright_async.py": {
+    "mtime": 1790345433.4409425,
+    "seen": 1794592487.5278912,
+    "ast_hash": "7620cce76859278a2212d8da8378a209",
+    "semantic_hash": "7620cce76859278a2212d8da8378a209"
+  },
+  "src/scraping_zap_imoveis/link_anuncios_imovelweb_playwright_async.py": {
+    "mtime": 1790345433.4433494,
+    "seen": 1794592487.5278912,
+    "ast_hash": "f475a7b6b691746f15f60571f7f1739e",
+    "semantic_hash": "f475a7b6b691746f15f60571f7f1739e"
+  },
+  "src/scraping_zap_imoveis/link_anuncios_imovelweb_playwright_sync.py": {
+    "mtime": 1790345433.4457414,
+    "seen": 1794592487.5278912,
+    "ast_hash": "ef52131f66a45497033abbf0298e7ed3",
+    "semantic_hash": "ef52131f66a45497033abbf0298e7ed3"
+  },
+  "src/scraping_zap_imoveis/link_anuncios_imovelweb_playwright_sync_2.py": {
+    "mtime": 1790345433.4477832,
+    "seen": 1794592487.5278912,
+    "ast_hash": "bb4bd0626309d972d813ed91f4dc758e",
+    "semantic_hash": "bb4bd0626309d972d813ed91f4dc758e"
+  },
+  "src/scraping_zap_imoveis/link_anuncios_olx_playwright_async.py": {
+    "mtime": 1790345433.450864,
+    "seen": 1794592487.5278912,
+    "ast_hash": "5daf2f81e7c6b85226583708437b8900",
+    "semantic_hash": "5daf2f81e7c6b85226583708437b8900"
+  },
+  "src/scraping_zap_imoveis/link_anuncios_zap_imoveis_playwright.py": {
+    "mtime": 1790345433.451866,
+    "seen": 1794592487.5278912,
+    "ast_hash": "5630e3489b393280caf203f5f1aab237",
+    "semantic_hash": "5630e3489b393280caf203f5f1aab237"
+  },
+  "src/scraping_zap_imoveis/link_anuncios_zap_imoveis_playwright_async.py": {
+    "mtime": 1793799836.373217,
+    "seen": 1794592487.5278912,
+    "ast_hash": "dfea2459641df147f753f7df2aff08ad",
+    "semantic_hash": "dfea2459641df147f753f7df2aff08ad"
+  },
+  "src/scraping_zap_imoveis/links_anuncios_viva_real_playwright_async.py": {
+    "mtime": 1793799354.419727,
+    "seen": 1794592487.5278912,
+    "ast_hash": "ff46f549eb439487d3afed80690b14f1",
+    "semantic_hash": "ff46f549eb439487d3afed80690b14f1"
+  },
+  "src/scraping_zap_imoveis/olx_coleta.py": {
+    "mtime": 1793713972.4110465,
+    "seen": 1794592487.5278912,
+    "ast_hash": "35b959f2518d854a90b9f0f3fd5bd654",
+    "semantic_hash": "35b959f2518d854a90b9f0f3fd5bd654"
+  },
+  "src/scraping_zap_imoveis/total_page_chaves.py": {
+    "mtime": 1790345433.460152,
+    "seen": 1794592487.5278912,
+    "ast_hash": "6c62f3341d8deaf960c12a0752b85074",
+    "semantic_hash": "6c62f3341d8deaf960c12a0752b85074"
+  },
+  "src/scraping_zap_imoveis/total_page_imovelweb.py": {
+    "mtime": 1790345433.462164,
+    "seen": 1794592487.5278912,
+    "ast_hash": "5b1f5e74df74d1ffedd2ae90b43c36f9",
+    "semantic_hash": "5b1f5e74df74d1ffedd2ae90b43c36f9"
+  },
+  "src/scraping_zap_imoveis/total_page_olx.py": {
+    "mtime": 1790345433.4644678,
+    "seen": 1794592487.5278912,
+    "ast_hash": "0622fab514c725c8b734f31a984eea0e",
+    "semantic_hash": "0622fab514c725c8b734f31a984eea0e"
+  },
+  "src/scraping_zap_imoveis/total_page_zap.py": {
+    "mtime": 1793799373.9164994,
+    "seen": 1794592487.5278912,
+    "ast_hash": "268413c19c8571ef74237c4a65f7bce0",
+    "semantic_hash": "268413c19c8571ef74237c4a65f7bce0"
+  },
+  "src/scraping_zap_imoveis/viva_real_coleta.py": {
+    "mtime": 1790345433.4683099,
+    "seen": 1794592487.5278912,
+    "ast_hash": "0b0065ae48ce98160f1983fa79ebab2c",
+    "semantic_hash": "0b0065ae48ce98160f1983fa79ebab2c"
+  },
+  "src/scraping_zap_imoveis/zap_imoveis_coleta.py": {
+    "mtime": 1793800313.3772519,
+    "seen": 1794592487.5278912,
+    "ast_hash": "1840ea3fc1e40517e654197277fea107",
+    "semantic_hash": "1840ea3fc1e40517e654197277fea107"
+  },
+  "src/selecao_modelos_mlflow.py": {
+    "mtime": 1794502111.1850386,
+    "seen": 1794592487.5278912,
+    "ast_hash": "25a6601b9fbbfb8dfa2a411640c6eb3b",
+    "semantic_hash": "25a6601b9fbbfb8dfa2a411640c6eb3b"
+  },
+  "src/shared/__init__.py": {
+    "mtime": 1790345433.4743428,
+    "seen": 1794592487.5278912,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "src/shared/serialization.py": {
+    "mtime": 1790345433.4753447,
+    "seen": 1794592487.5278912,
+    "ast_hash": "441faf00a83ec85dfca31187a43837bf",
+    "semantic_hash": "441faf00a83ec85dfca31187a43837bf"
+  },
+  "src/teste_incremental_features.py": {
+    "mtime": 1790345433.4773462,
+    "seen": 1794592487.5278912,
+    "ast_hash": "f24903aff3bcacca97fa93ff4625e1e7",
+    "semantic_hash": "f24903aff3bcacca97fa93ff4625e1e7"
+  },
+  "src/teste_incremental_features_async.py": {
+    "mtime": 1794576626.3598804,
+    "seen": 1794592487.5278912,
+    "ast_hash": "310b491915dd8b624bab0cfaf36a7222",
+    "semantic_hash": "310b491915dd8b624bab0cfaf36a7222"
+  },
+  "src/treinar_topicos.py": {
+    "mtime": 1790345433.483223,
+    "seen": 1794592487.5278912,
+    "ast_hash": "171693625cdec271d9a8274b4d950480",
+    "semantic_hash": "171693625cdec271d9a8274b4d950480"
+  },
+  "src/utils_topicos.py": {
+    "mtime": 1790345433.485451,
+    "seen": 1794592487.5278912,
+    "ast_hash": "9d2f2f593462f80b480f867a656be60f",
+    "semantic_hash": "9d2f2f593462f80b480f867a656be60f"
+  }
+}

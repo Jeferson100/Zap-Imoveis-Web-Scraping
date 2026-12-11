@@ -218,3 +218,4 @@ scraping-node/node_modules/
 npm-debug.log*
 dados/imagens_cache/
 dados/modelo_fotos/
+dados/agente_avaliacoes/
