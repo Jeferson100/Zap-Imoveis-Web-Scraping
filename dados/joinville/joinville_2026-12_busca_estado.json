@@ -5,7 +5,12 @@
     "std_median_ohe|sqrt",
     "std_median_ohe|boxcox",
     "std_median_ohe|yeojohnson",
-    "robust_median_ohe|none"
+    "robust_median_ohe|none",
+    "robust_median_ohe|log",
+    "robust_median_ohe|sqrt",
+    "robust_median_ohe|boxcox",
+    "robust_median_ohe|yeojohnson",
+    "minmax_mean_ohe|none"
   ],
   "incrementos": {
     "std_median_ohe|none": 44,
@@ -13,10 +18,15 @@
     "std_median_ohe|sqrt": 44,
     "std_median_ohe|boxcox": 44,
     "std_median_ohe|yeojohnson": 44,
-    "robust_median_ohe|none": 44
+    "robust_median_ohe|none": 44,
+    "robust_median_ohe|log": 44,
+    "robust_median_ohe|sqrt": 44,
+    "robust_median_ohe|boxcox": 44,
+    "robust_median_ohe|yeojohnson": 44,
+    "minmax_mean_ohe|none": 44
   },
   "total_planejado": 6600,
   "completa": false,
   "blocos_planejados": 30,
-  "atualizado_em": "2026-12-03T19:10:18Z"
+  "atualizado_em": "2026-12-11T18:08:30Z"
 }
