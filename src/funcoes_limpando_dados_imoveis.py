@@ -336,14 +336,23 @@ class TratadorEnderecoChavesNaMao:
                 estado = match.group(2).strip()
                 if i > 0:
                     bairro = partes[i - 1].strip()
-                break
+                return bairro, cidade, estado
+
+        # Formato ld+json / RSC: "..., Bairro, Cidade, UF"
+        if len(partes) >= 2 and re.fullmatch(r'[A-Z]{2}', partes[-1].strip(), re.IGNORECASE):
+            estado = partes[-1].strip()
+            cidade = partes[-2].strip()
+            if len(partes) >= 3:
+                bairro = partes[-3].strip()
 
         return bairro, cidade, estado
 
     def _achar_idx_cidade(self, partes: list) -> int:
         for i, parte in enumerate(partes):
-            if re.search(r'.+/[A-Z]{2}$', parte, re.IGNORECASE):
+            if re.search(r'.+\s*/\s*[A-Z]{2}$', parte, re.IGNORECASE):
                 return max(0, i - 1)
+        if len(partes) >= 2 and re.fullmatch(r'[A-Z]{2}', partes[-1].strip(), re.IGNORECASE):
+            return max(0, len(partes) - 3)
         return len(partes)
 
     def _vazio(self) -> dict:

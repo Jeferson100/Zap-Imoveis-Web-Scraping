@@ -342,10 +342,21 @@ class ChavesNaMaoScraperAsync:
             if mi:
                 iptu = self._normalizar_valor_monetario(mi.group(1)) or "0"
 
-        # 7) Endereco
+        # 7) Endereco (mantém formato "..., Bairro, Cidade/UF" esperado pela limpeza)
         addr = item.get("address") or {}
-        partes_end = [addr.get("streetAddress"), addr.get("addressLocality"), addr.get("addressRegion")]
-        endereco = ", ".join(str(p).strip() for p in partes_end if p and str(p).strip()) or None
+        street = str(addr.get("streetAddress") or "").strip()
+        locality = str(addr.get("addressLocality") or "").strip()
+        region = str(addr.get("addressRegion") or "").strip()
+        partes_end = []
+        if street:
+            partes_end.append(street)
+        if locality and region:
+            partes_end.append(f"{locality}/{region}")
+        elif locality:
+            partes_end.append(locality)
+        elif region:
+            partes_end.append(region)
+        endereco = ", ".join(partes_end) or None
 
         # 8) Descricao e data de criacao
         p_desc = soup.find("p", attrs={"aria-label": re.compile(r"descri", re.I)})
