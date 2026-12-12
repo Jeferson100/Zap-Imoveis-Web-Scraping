@@ -102,20 +102,20 @@
   "best_params": {
     "n_estimators": 150,
     "max_depth": 8,
-    "learning_rate": 0.09,
-    "subsample": 0.75,
-    "min_samples_leaf": 5
+    "learning_rate": 0.0778523749578666,
+    "subsample": 0.6514845900343503,
+    "min_samples_leaf": 3
   },
   "metricas_holdout": {
-    "r2": 0.8685747986756104,
-    "rmse": 366322.2604606686,
-    "mae": 174969.08111117056,
-    "mdape": 10.521213876804747,
-    "mape": 14.986164493020873,
+    "r2": 0.8748271607938111,
+    "rmse": 357502.4616045468,
+    "mae": 174064.25479834524,
+    "mdape": 10.306004838957218,
+    "mape": 14.93122004605724,
     "n_teste": 5047
   },
-  "r2_otimizado": 0.8685747986756104,
-  "rmse_otimizado": 366322.2604606686,
-  "data_treino": "2026-12-12T01:21:19.283908",
+  "r2_otimizado": 0.8748271607938111,
+  "rmse_otimizado": 357502.4616045468,
+  "data_treino": "2026-12-12T09:56:49.037233",
   "topico_modelo": "joinville_topicos_modelo.pkl"
 }
