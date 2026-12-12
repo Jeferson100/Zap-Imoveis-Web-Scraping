@@ -116,6 +116,6 @@
   },
   "r2_otimizado": 0.8685747986756104,
   "rmse_otimizado": 366322.2604606686,
-  "data_treino": "2026-12-11T22:47:54.351563",
+  "data_treino": "2026-12-12T01:21:19.283908",
   "topico_modelo": "joinville_topicos_modelo.pkl"
 }
