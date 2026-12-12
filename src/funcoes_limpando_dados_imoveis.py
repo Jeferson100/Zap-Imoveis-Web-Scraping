@@ -1342,17 +1342,18 @@ async def _preencher_coordenadas_inner(session, row, cidade, estado, pais,
     bairro = _norm(row.get('bairro', ''))
     chave = f"{rua}|{bairro}|{cidade}|{estado}"
 
-    if cache and chave in cache:
-        lat, lng, level = cache[chave]
-        if level != 'city':
-            return {'idx': idx, 'lat': lat, 'lng': lng}
-
+    # Prioriza coordenadas exatas do próprio anúncio (link_maps) antes do cache genérico por bairro/rua
     try:
         lat, lng = await extrair_coords_url(row['link_maps'])
         if lat and lng:
             return {'idx': idx, 'lat': lat, 'lng': lng}
     except Exception:
         pass
+
+    if cache and chave in cache:
+        lat, lng, level = cache[chave]
+        if level != 'city':
+            return {'idx': idx, 'lat': lat, 'lng': lng}
 
     lat, lng, level = await geocodificar_endereco(session, row, cidade, estado, pais)
 
