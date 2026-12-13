@@ -1,0 +1,12 @@
+{
+  "blocos_concluidos": [
+    "std_median_ohe|none"
+  ],
+  "incrementos": {
+    "std_median_ohe|none": 39
+  },
+  "total_planejado": 5850,
+  "completa": false,
+  "blocos_planejados": 30,
+  "atualizado_em": "2026-12-13T03:29:41Z"
+}
