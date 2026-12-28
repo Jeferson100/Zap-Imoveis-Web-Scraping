@@ -1,0 +1,48 @@
+{
+  "features": [
+    "metragem",
+    "score_texto",
+    "vagas",
+    "quartos",
+    "score_escola_publica",
+    "banheiros",
+    "score_seguranca",
+    "score_farmacia",
+    "score_parque",
+    "comum_piscina"
+  ],
+  "features_numericas": [
+    "metragem",
+    "score_texto",
+    "vagas",
+    "quartos",
+    "score_escola_publica",
+    "banheiros",
+    "score_seguranca",
+    "score_farmacia",
+    "score_parque",
+    "comum_piscina"
+  ],
+  "features_categoricas": [],
+  "n_features": 10,
+  "modelo": "GradientBoosting",
+  "tratamento": "quantile_median_ord",
+  "transform": "yeojohnson",
+  "scaler": "QuantileTransformer",
+  "imputer_num": "median",
+  "encoder": "OrdinalEncoder",
+  "target_transform": "log",
+  "best_params": {
+    "n_estimators": 150,
+    "max_depth": 8,
+    "learning_rate": 0.041840176471148016,
+    "subsample": 0.7491450326118193,
+    "min_samples_leaf": 1
+  },
+  "rmse_otimizado": 590094.1962794,
+  "r2_otimizado": 0.7423127474087927,
+  "busca_cobertura": null,
+  "busca_completa": null,
+  "mes_ref": "2026-12",
+  "data_treino": "2026-12-28T04:59:15.114501"
+}
