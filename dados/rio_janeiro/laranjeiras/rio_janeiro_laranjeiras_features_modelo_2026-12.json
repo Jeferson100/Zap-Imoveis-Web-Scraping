@@ -1,0 +1,59 @@
+{
+  "features": [
+    "banheiros",
+    "metragem",
+    "score_texto",
+    "vagas",
+    "quartos",
+    "priv_varanda",
+    "comum_piscina",
+    "comum_elevador",
+    "sem_rua",
+    "priv_churrasqueira",
+    "priv_piscina",
+    "comum_salao",
+    "comum_churrasqueira",
+    "comum_academia",
+    "tipo_imovel"
+  ],
+  "features_numericas": [
+    "banheiros",
+    "metragem",
+    "score_texto",
+    "vagas",
+    "quartos",
+    "priv_varanda",
+    "comum_piscina",
+    "comum_elevador",
+    "sem_rua",
+    "priv_churrasqueira",
+    "priv_piscina",
+    "comum_salao",
+    "comum_churrasqueira",
+    "comum_academia"
+  ],
+  "features_categoricas": [
+    "tipo_imovel"
+  ],
+  "n_features": 15,
+  "modelo": "CatBoost",
+  "tratamento": "quantile_median_ord",
+  "transform": "yeojohnson",
+  "scaler": "QuantileTransformer",
+  "imputer_num": "median",
+  "encoder": "OrdinalEncoder",
+  "target_transform": "log",
+  "best_params": {
+    "iterations": 300,
+    "depth": 8,
+    "learning_rate": 0.199345096007761,
+    "l2_leaf_reg": 1.5786341842903828,
+    "subsample": 0.8470746467928988
+  },
+  "rmse_otimizado": 512927.52709989966,
+  "r2_otimizado": 0.7436352335787326,
+  "busca_cobertura": null,
+  "busca_completa": null,
+  "mes_ref": "2026-12",
+  "data_treino": "2026-12-29T15:59:58.017189"
+}
