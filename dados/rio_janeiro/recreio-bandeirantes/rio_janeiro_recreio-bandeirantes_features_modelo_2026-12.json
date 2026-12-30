@@ -1,0 +1,63 @@
+{
+  "features": [
+    "score_texto",
+    "metragem",
+    "vagas",
+    "banheiros",
+    "quartos",
+    "score_escola_privada",
+    "score_farmacia",
+    "lng",
+    "score_escola_publica",
+    "score_hospitais",
+    "score_parque",
+    "score_seguranca",
+    "lat",
+    "score_mercado",
+    "priv_piscina",
+    "sem_rua",
+    "tipo_imovel"
+  ],
+  "features_numericas": [
+    "score_texto",
+    "metragem",
+    "vagas",
+    "banheiros",
+    "quartos",
+    "score_escola_privada",
+    "score_farmacia",
+    "lng",
+    "score_escola_publica",
+    "score_hospitais",
+    "score_parque",
+    "score_seguranca",
+    "lat",
+    "score_mercado",
+    "priv_piscina",
+    "sem_rua"
+  ],
+  "features_categoricas": [
+    "tipo_imovel"
+  ],
+  "n_features": 17,
+  "modelo": "RandomForest",
+  "tratamento": "robust_median_ohe",
+  "transform": "none",
+  "scaler": "RobustScaler",
+  "imputer_num": "median",
+  "encoder": "OneHotEncoder",
+  "target_transform": "log",
+  "best_params": {
+    "n_estimators": 200,
+    "max_depth": 17,
+    "min_samples_leaf": 1,
+    "min_samples_split": 4,
+    "max_features": "sqrt"
+  },
+  "rmse_otimizado": 658261.0078634593,
+  "r2_otimizado": 0.7436082404018504,
+  "busca_cobertura": null,
+  "busca_completa": null,
+  "mes_ref": "2026-12",
+  "data_treino": "2026-12-30T13:06:51.656463"
+}
