@@ -22,7 +22,14 @@
     "quantile_median_ord|yeojohnson",
     "power_median_ohe|none",
     "power_median_ohe|log",
-    "power_median_ohe|sqrt"
+    "power_median_ohe|sqrt",
+    "power_median_ohe|boxcox",
+    "power_median_ohe|yeojohnson",
+    "raw_zero_ord|none",
+    "raw_zero_ord|log",
+    "raw_zero_ord|sqrt",
+    "raw_zero_ord|boxcox",
+    "raw_zero_ord|yeojohnson"
   ],
   "incrementos": {
     "std_median_ohe|none": 31,
@@ -47,10 +54,17 @@
     "quantile_median_ord|yeojohnson": 31,
     "power_median_ohe|none": 31,
     "power_median_ohe|log": 31,
-    "power_median_ohe|sqrt": 31
+    "power_median_ohe|sqrt": 31,
+    "power_median_ohe|boxcox": 31,
+    "power_median_ohe|yeojohnson": 31,
+    "raw_zero_ord|none": 31,
+    "raw_zero_ord|log": 31,
+    "raw_zero_ord|sqrt": 31,
+    "raw_zero_ord|boxcox": 31,
+    "raw_zero_ord|yeojohnson": 31
   },
   "total_planejado": 4650,
-  "completa": false,
+  "completa": true,
   "blocos_planejados": 30,
-  "atualizado_em": "2026-12-01T12:12:53Z"
+  "atualizado_em": "2026-12-30T23:34:12Z"
 }
