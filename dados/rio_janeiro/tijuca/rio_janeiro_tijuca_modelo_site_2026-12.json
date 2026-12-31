@@ -76,20 +76,20 @@
   "best_params": {
     "n_estimators": 150,
     "max_depth": 8,
-    "learning_rate": 0.09,
-    "subsample": 0.75,
-    "min_samples_leaf": 5
+    "learning_rate": 0.07213338746111791,
+    "subsample": 0.7245288354161655,
+    "min_samples_leaf": 3
   },
   "metricas_holdout": {
-    "r2": 0.6798311680310705,
-    "rmse": 247969.65482100824,
-    "mae": 155249.12545974797,
-    "mdape": 13.952249307831774,
-    "mape": 18.570719571495108,
-    "n_teste": 1771
+    "r2": 0.7463343701568039,
+    "rmse": 234844.0186176265,
+    "mae": 149185.36461232902,
+    "mdape": 12.38098247939078,
+    "mape": 16.745079430111467,
+    "n_teste": 2393
   },
-  "r2_otimizado": 0.6798311680310705,
-  "rmse_otimizado": 247969.65482100824,
-  "data_treino": "2026-12-01T15:56:58.998077",
+  "r2_otimizado": 0.7463343701568039,
+  "rmse_otimizado": 234844.0186176265,
+  "data_treino": "2026-12-31T03:16:40.978483",
   "topico_modelo": null
 }
